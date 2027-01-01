@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vexa Account Settings — VexaGigs</title>
+  <meta name="description" content="Manage your VexaGigs profile, payout account details, security, and display preferences." />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            vexa: {
+              cream: '#FBF0B8',
+              creamSoft: '#FFF9DC',
+              purple: '#240859',
+              purpleDeep: '#1B0544',
+              ink: '#1D0A45',
+              inkMuted: '#3A2A66',
+              gold: '#F7C927',
+              violet: '#9E7CF4',
+              emerald: '#10B981',
+              rose: '#F43F5E',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===========================
+       VEXAGIGS DUAL THEME TOKENS
+       =========================== */
+    :root {
+      --bg-canvas: #FBF0B8;
+      --bg-surface: #FFF9DC;
+      --bg-surface-elevated: #FFFFFF;
+      --border-hairline: rgba(36, 8, 89, 0.12);
+      --text-primary: #1D0A45;
+      --text-secondary: #3A2A66;
+    }
+
+    html.dark {
+      --bg-canvas: #1B0544;
+      --bg-surface: #240859;
+      --bg-surface-elevated: #2D0C6B;
+      --border-hairline: rgba(255, 255, 255, 0.10);
+      --text-primary: #FFFFFF;
+      --text-secondary: #EAE4FA;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Hide scrollbar utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toggle Switch */
+    .toggle-track {
+      transition: background-color 0.2s ease;
+    }
+    .toggle-thumb {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Toast entrance */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-in { animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Modal entrance */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-in { animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 0.7s linear infinite; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ===========================
+       1. DESKTOP FIXED SIDEBAR (All 10 Links, w-64, hidden < lg)
+       =========================== -->
+  <aside
+    aria-label="Workspace navigation"
+    class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-[#240859]/12 bg-[#FFF9DC] transition-colors duration-300 dark:border-white/10 dark:bg-[#160438] lg:flex"
+  >
+    <!-- Brand Mark -->
+    <div class="flex h-20 items-center gap-3 border-b border-[#240859]/12 px-6 dark:border-white/10">
+      <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+        <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+        <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+        <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+        <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+        <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+      </svg>
+      <div class="leading-tight">
+        <span class="block font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">VexaGigs</span>
+        <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#3A2A66]/70 dark:text-[#EAE4FA]/65">US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <!-- All 10 Navigation Links -->
+    <nav class="flex-1 overflow-y-auto px-3 py-5 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Overview</span>
+      </a>
+      <a href="freelance.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Freelance</span>
+      </a>
+      <a href="scenarioX.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>ScenarioX</span>
+      </a>
+      <a href="script-writing.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Script Writing</span>
+      </a>
+      <a href="ads-stream.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span>Advert Stream</span>
+      </a>
+      <a href="test-hub.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+        <span>App/Web Test</span>
+      </a>
+      <a href="trading.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Trading</span>
+      </a>
+      <a href="referrals.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Partnership</span>
+      </a>
+      <a href="payouts.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>Payouts</span>
+      </a>
+      <a href="settings.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-[#240859] px-3.5 py-2.5 text-sm font-bold text-[#F7C927] shadow-sm dark:bg-[#F7C927] dark:text-[#1D0A45]">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- Logout Separated at Bottom -->
+    <div class="border-t border-[#240859]/12 p-3 dark:border-white/10">
+      <button type="button" data-open-logout class="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MOBILE SLIDE-OUT DRAWER (< lg) -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+  <aside
+    id="mobileDrawer"
+    aria-label="Mobile navigation drawer"
+    class="fixed inset-y-0 left-0 z-[60] flex w-72 -translate-x-full flex-col border-r border-[#240859]/12 bg-[#FFF9DC] shadow-2xl transition-transform duration-300 ease-out dark:border-white/10 dark:bg-[#160438] lg:hidden"
+  >
+    <div class="flex h-20 items-center justify-between border-b border-[#240859]/12 px-5 dark:border-white/10">
+      <div class="flex items-center gap-2.5">
+        <svg class="h-8 w-8" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+        </svg>
+        <span class="font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">VexaGigs</span>
+      </div>
+      <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#240859]/15 text-lg text-[#1D0A45] dark:border-white/15 dark:text-white">
+        &times;
+      </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <a href="index.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Overview</a>
+      <a href="freelance.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Freelance</a>
+      <a href="scenarioX.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">ScenarioX</a>
+      <a href="script-writing.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Script Writing</a>
+      <a href="ads-stream.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Advert Stream</a>
+      <a href="test-hub.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">App/Web Test</a>
+      <a href="trading.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Trading</a>
+      <a href="referrals.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Partnership</a>
+      <a href="payouts.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Payouts</a>
+      <a href="settings.html" aria-current="page" class="block rounded-xl bg-[#240859] px-3.5 py-2.5 text-sm font-bold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">Settings</a>
+    </nav>
+    <div class="border-t border-[#240859]/12 p-3 dark:border-white/10">
+      <button type="button" data-open-logout class="block w-full rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-rose-600 hover:bg-rose-500/10 dark:text-rose-400">Logout</button>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       2. FIXED FROSTED TOP HEADER
+       =========================== -->
+  <header class="fixed top-0 left-0 right-0 z-30 flex h-16 items-center justify-between border-b border-[#240859]/12 bg-[#FBF0B8]/85 px-4 backdrop-blur-md transition-colors duration-300 dark:border-white/10 dark:bg-[#1B0544]/85 sm:px-6 lg:left-64 lg:h-20">
+    <div class="flex items-center gap-3">
+      <button
+        id="openDrawerBtn"
+        type="button"
+        aria-label="Open navigation menu"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-[#240859]/12 bg-white text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white lg:hidden"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#240859]/12 bg-white px-3.5 py-1.5 text-xs font-bold text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white">
+        <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+        <span>US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- Light / Dark Mode Toggle -->
+      <button
+        id="themeToggleBtn"
+        type="button"
+        aria-label="Toggle light and dark theme"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-[#240859]/12 bg-white text-[#1D0A45] shadow-sm transition-transform active:scale-95 dark:border-white/10 dark:bg-[#240859] dark:text-[#F7C927]"
+      >
+        <svg id="sunIcon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="moonIcon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <!-- Notification Bell -->
+      <div class="relative">
+        <button
+          id="notifBtn"
+          type="button"
+          aria-label="Notifications"
+          aria-expanded="false"
+          class="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#240859]/12 bg-white text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#F7C927] ring-2 ring-white dark:ring-[#240859]"></span>
+        </button>
+        <div id="notifDropdown" class="absolute right-0 mt-2 hidden w-72 rounded-2xl border border-[#240859]/12 bg-white p-4 shadow-2xl dark:border-white/10 dark:bg-[#240859]">
+          <div class="flex items-center justify-between border-b border-[#240859]/10 pb-2.5 dark:border-white/10">
+            <span class="font-display text-sm font-bold text-[#1D0A45] dark:text-white">Notifications</span>
+            <span class="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-bold text-[#10B981]">Live</span>
+          </div>
+          <p class="py-5 text-center text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/70">
+            Security alerts and account updates will appear here.
+          </p>
+        </div>
+      </div>
+
+      <!-- User Avatar Dropdown -->
+      <div class="relative">
+        <button
+          id="avatarBtn"
+          type="button"
+          aria-label="User menu"
+          aria-expanded="false"
+          class="flex items-center gap-2 rounded-full border border-[#240859]/12 bg-white p-1 pr-3 shadow-sm dark:border-white/10 dark:bg-[#240859]"
+        >
+          <span id="headerAvatarBadge" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#240859] font-display text-xs font-extrabold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">
+            VX
+          </span>
+          <span id="headerUserLabel" class="hidden text-xs font-bold text-[#1D0A45] dark:text-white sm:inline">Account</span>
+        </button>
+        <div id="avatarDropdown" class="absolute right-0 mt-2 hidden w-48 rounded-2xl border border-[#240859]/12 bg-white p-2 shadow-2xl dark:border-white/10 dark:bg-[#240859]">
+          <a href="payouts.html" class="block rounded-xl px-3.5 py-2 text-xs font-semibold text-[#1D0A45] hover:bg-[#240859]/5 dark:text-white dark:hover:bg-white/10">Payouts</a>
+          <a href="referrals.html" class="block rounded-xl px-3.5 py-2 text-xs font-semibold text-[#1D0A45] hover:bg-[#240859]/5 dark:text-white dark:hover:bg-white/10">Partnership</a>
+          <div class="my-1 border-t border-[#240859]/10 dark:border-white/10"></div>
+          <button type="button" data-open-logout class="block w-full rounded-xl px-3.5 py-2 text-left text-xs font-bold text-rose-600 hover:bg-rose-500/10 dark:text-rose-400">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===========================
+       3. MAIN WORKSPACE CONTENT
+       =========================== -->
+  <main class="px-4 pt-24 pb-28 sm:px-6 lg:ml-64 lg:px-8 lg:pt-28 lg:pb-10">
+    <div class="mx-auto max-w-7xl space-y-6">
+
+      <!-- Page Header -->
+      <section>
+        <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#1D0A45] dark:text-white sm:text-4xl">
+          Account Settings
+        </h1>
+        <p class="mt-1.5 max-w-2xl text-sm text-[#3A2A66]/85 dark:text-[#EAE4FA]/75 sm:text-base">
+          Manage your profile, payout account details, security, and display preferences.
+        </p>
+      </section>
+
+      <!-- Two-Column Settings Layout -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+        <!-- Left Quick-Jump Nav (lg:col-span-3) -->
+        <aside class="lg:col-span-3" aria-label="Settings sections">
+          <nav class="no-scrollbar flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-28 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:pb-0">
+            <a href="#personal-info" data-section-link="personal-info" class="section-pill shrink-0 whitespace-nowrap rounded-xl bg-[#240859] px-4 py-2.5 text-xs font-bold text-[#F7C927] shadow-sm transition-all dark:bg-[#F7C927] dark:text-[#1D0A45]">
+              Personal Information
+            </a>
+            <a href="#account-details" data-section-link="account-details" class="section-pill shrink-0 whitespace-nowrap rounded-xl border border-[#240859]/12 bg-[#FFF9DC] px-4 py-2.5 text-xs font-semibold text-[#3A2A66] transition-all hover:border-[#240859]/30 dark:border-white/10 dark:bg-[#240859] dark:text-[#EAE4FA]/85 dark:hover:border-white/25">
+              Account Details
+            </a>
+            <a href="#security-password" data-section-link="security-password" class="section-pill shrink-0 whitespace-nowrap rounded-xl border border-[#240859]/12 bg-[#FFF9DC] px-4 py-2.5 text-xs font-semibold text-[#3A2A66] transition-all hover:border-[#240859]/30 dark:border-white/10 dark:bg-[#240859] dark:text-[#EAE4FA]/85 dark:hover:border-white/25">
+              Security &amp; Password
+            </a>
+            <a href="#appearance" data-section-link="appearance" class="section-pill shrink-0 whitespace-nowrap rounded-xl border border-[#240859]/12 bg-[#FFF9DC] px-4 py-2.5 text-xs font-semibold text-[#3A2A66] transition-all hover:border-[#240859]/30 dark:border-white/10 dark:bg-[#240859] dark:text-[#EAE4FA]/85 dark:hover:border-white/25">
+              Appearance
+            </a>
+            <a href="#notifications" data-section-link="notifications" class="section-pill shrink-0 whitespace-nowrap rounded-xl border border-[#240859]/12 bg-[#FFF9DC] px-4 py-2.5 text-xs font-semibold text-[#3A2A66] transition-all hover:border-[#240859]/30 dark:border-white/10 dark:bg-[#240859] dark:text-[#EAE4FA]/85 dark:hover:border-white/25">
+              Notifications
+            </a>
+            <a href="#session-logout" data-section-link="session-logout" class="section-pill shrink-0 whitespace-nowrap rounded-xl border border-rose-500/20 bg-[#FFF9DC] px-4 py-2.5 text-xs font-semibold text-rose-600 transition-all hover:bg-rose-500/10 dark:border-rose-500/25 dark:bg-[#240859] dark:text-rose-400">
+              Session &amp; Logout
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Right Content Column (lg:col-span-9) -->
+        <div class="space-y-6 lg:col-span-9">
+
+          <!-- ===========================
+               CARD 1: PERSONAL INFORMATION
+               =========================== -->
+          <section id="personal-info" class="scroll-mt-28 rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm dark:border-white/10 dark:bg-[#240859] sm:p-6">
+            <div class="border-b border-[#240859]/10 pb-4 dark:border-white/10">
+              <h2 class="font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">Personal Information</h2>
+              <p class="mt-0.5 text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Update your profile photo, contact details, and bio.</p>
+            </div>
+
+            <form id="personalInfoForm" class="mt-5 space-y-5" novalidate>
+              <!-- Profile Avatar Uploader -->
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+                <div class="relative h-18 w-18 shrink-0">
+                  <div id="avatarPreviewBox" class="flex h-[72px] w-[72px] items-center justify-center overflow-hidden rounded-2xl border-2 border-[#240859]/15 bg-[#240859] font-display text-xl font-extrabold text-[#F7C927] dark:border-white/15 dark:bg-[#F7C927] dark:text-[#1D0A45]">
+                    <span id="avatarInitials">VX</span>
+                    <img id="avatarPreviewImg" src="" alt="Profile avatar preview" class="hidden h-full w-full object-cover" />
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <label for="avatarFileInput" class="cursor-pointer rounded-xl bg-[#240859] px-4 py-2 text-xs font-bold text-[#F7C927] transition-transform hover:-translate-y-0.5 dark:bg-[#F7C927] dark:text-[#1D0A45]">
+                      Upload Photo
+                    </label>
+                    <input id="avatarFileInput" type="file" accept=".png,.jpg,.jpeg" class="sr-only" />
+                    <button id="removeAvatarBtn" type="button" class="hidden rounded-xl border border-[#240859]/15 bg-white px-3.5 py-2 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 dark:border-white/15 dark:bg-[#1B0544] dark:text-rose-400">
+                      Remove
+                    </button>
+                  </div>
+                  <p class="text-[11px] text-[#3A2A66]/70 dark:text-[#EAE4FA]/60">PNG or JPG recommended. Preview updates locally before backend upload.</p>
+                </div>
+              </div>
+
+              <!-- Fields Grid -->
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="fullNameInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Full Name</label>
+                  <input id="fullNameInput" type="text" placeholder="Enter your full name" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                </div>
+                <div>
+                  <label for="usernameInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Username / Handle</label>
+                  <input id="usernameInput" type="text" placeholder="@username" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                </div>
+                <div>
+                  <div class="mb-1.5 flex items-center justify-between gap-2">
+                    <label for="emailInput" class="text-xs font-bold text-[#1D0A45] dark:text-white">Email Address</label>
+                    <span id="emailStatusPill" class="rounded-full bg-[#F7C927]/25 px-2 py-0.5 text-[10px] font-bold text-[#1D0A45] dark:text-[#F7C927]">Unverified</span>
+                  </div>
+                  <input id="emailInput" type="email" placeholder="you@example.com" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                </div>
+                <div>
+                  <label for="phoneInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Phone Number</label>
+                  <input id="phoneInput" type="tel" placeholder="+1 (000) 000-0000" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="countrySelect" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Country / Region</label>
+                  <select id="countrySelect" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm font-medium text-[#1D0A45] outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white">
+                    <option value="">Select country / region</option>
+                    <option value="Nigeria">Nigeria</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Ghana">Ghana</option>
+                    <option value="Kenya">Kenya</option>
+                    <option value="South Africa">South Africa</option>
+                    <option value="India">India</option>
+                    <option value="Philippines">Philippines</option>
+                    <option value="Brazil">Brazil</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="bioInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Short Bio</label>
+                  <textarea id="bioInput" rows="3" placeholder="Tell clients and partners briefly about your skills..." class="w-full resize-none rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm leading-relaxed text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40"></textarea>
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-1">
+                <button id="savePersonalBtn" type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#240859] px-5 py-2.5 text-xs font-extrabold text-[#F7C927] shadow-sm transition-transform hover:-translate-y-0.5 dark:bg-[#F7C927] dark:text-[#1D0A45]">
+                  <span>Save Personal Info</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ===========================
+               CARD 2: ACCOUNT DETAILS (Default Payout Method)
+               =========================== -->
+          <section id="account-details" class="scroll-mt-28 rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm dark:border-white/10 dark:bg-[#240859] sm:p-6">
+            <div class="border-b border-[#240859]/10 pb-4 dark:border-white/10">
+              <h2 class="font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">Account Details</h2>
+              <p class="mt-0.5 text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Save your default payout method so withdrawals are faster on Payouts.</p>
+            </div>
+
+            <form id="accountDetailsForm" class="mt-5 space-y-4" novalidate>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="payoutMethodSelect" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Preferred Payout Method</label>
+                  <select id="payoutMethodSelect" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm font-medium text-[#1D0A45] outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white">
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="USDT (TRC20)">USDT (TRC20)</option>
+                    <option value="USDT (BEP20)">USDT (BEP20)</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="Payoneer">Payoneer</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="bankNetworkInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Bank Name / Network</label>
+                  <input id="bankNetworkInput" type="text" placeholder="e.g. Chase Bank or TRON (TRC20)" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                </div>
+                <div>
+                  <label for="accountHolderInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Account Holder Name</label>
+                  <input id="accountHolderInput" type="text" placeholder="Full legal name on account" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                </div>
+                <div>
+                  <label for="accountNumberInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Account Number / Wallet Address</label>
+                  <input id="accountNumberInput" type="text" placeholder="Account number, email, or wallet" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="swiftCodeInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">
+                    Routing / SWIFT Code <span class="font-normal text-[#3A2A66]/65 dark:text-[#EAE4FA]/55">(optional)</span>
+                  </label>
+                  <input id="swiftCodeInput" type="text" placeholder="e.g. CHASUS33 or 9-digit routing number" class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-2.5 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-1">
+                <button id="saveAccountBtn" type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#240859] px-5 py-2.5 text-xs font-extrabold text-[#F7C927] shadow-sm transition-transform hover:-translate-y-0.5 dark:bg-[#F7C927] dark:text-[#1D0A45]">
+                  <span>Save Account Details</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ===========================
+               CARD 3: SECURITY & PASSWORD
+               =========================== -->
+          <section id="security-password" class="scroll-mt-28 rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm dark:border-white/10 dark:bg-[#240859] sm:p-6">
+            <div class="border-b border-[#240859]/10 pb-4 dark:border-white/10">
+              <h2 class="font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">Security &amp; Password</h2>
+              <p class="mt-0.5 text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Keep your account protected with a strong password and 2FA.</p>
+            </div>
+
+            <form id="securityForm" class="mt-5 space-y-4" novalidate>
+              <div>
+                <label for="currentPasswordInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Current Password</label>
+                <div class="relative">
+                  <input id="currentPasswordInput" type="password" placeholder="Enter current password" class="w-full rounded-xl border border-[#240859]/15 bg-white py-2.5 pl-4 pr-11 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                  <button type="button" data-toggle-pw="currentPasswordInput" aria-label="Toggle current password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#3A2A66]/70 hover:text-[#1D0A45] dark:text-[#EAE4FA]/70 dark:hover:text-white">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="newPasswordInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">New Password</label>
+                  <div class="relative">
+                    <input id="newPasswordInput" type="password" placeholder="Create new password" class="w-full rounded-xl border border-[#240859]/15 bg-white py-2.5 pl-4 pr-11 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                    <button type="button" data-toggle-pw="newPasswordInput" aria-label="Toggle new password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#3A2A66]/70 hover:text-[#1D0A45] dark:text-[#EAE4FA]/70 dark:hover:text-white">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                  <!-- Live Strength Meter -->
+                  <div class="mt-2 flex items-center gap-2">
+                    <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-[#240859]/10 dark:bg-white/10">
+                      <div id="pwStrengthBar" class="h-full w-0 rounded-full transition-all duration-300"></div>
+                    </div>
+                    <span id="pwStrengthLabel" class="text-[10px] font-bold text-[#3A2A66]/70 dark:text-[#EAE4FA]/65"></span>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="confirmPasswordInput" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Confirm New Password</label>
+                  <div class="relative">
+                    <input id="confirmPasswordInput" type="password" placeholder="Repeat new password" class="w-full rounded-xl border border-[#240859]/15 bg-white py-2.5 pl-4 pr-11 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white dark:placeholder:text-[#EAE4FA]/40" />
+                    <button type="button" data-toggle-pw="confirmPasswordInput" aria-label="Toggle confirm password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 text-[#3A2A66]/70 hover:text-[#1D0A45] dark:text-[#EAE4FA]/70 dark:hover:text-white">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2FA Toggle Row -->
+              <div class="flex items-center justify-between gap-4 rounded-2xl border border-[#240859]/10 bg-white/80 p-4 dark:border-white/10 dark:bg-[#1B0544]/75">
+                <div>
+                  <p class="font-display text-sm font-bold text-[#1D0A45] dark:text-white">Two-Factor Authentication (2FA)</p>
+                  <p id="twoFaStatusText" class="text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Disabled &bull; Ready to connect to backend authenticator</p>
+                </div>
+                <button
+                  id="twoFaToggleBtn"
+                  type="button"
+                  role="switch"
+                  aria-checked="false"
+                  aria-label="Toggle Two-Factor Authentication"
+                  class="toggle-track relative h-7 w-12 shrink-0 rounded-full bg-[#240859]/20 dark:bg-white/15"
+                >
+                  <span class="toggle-thumb absolute top-1 left-1 h-5 w-5 rounded-full bg-white shadow"></span>
+                </button>
+              </div>
+
+              <div class="flex justify-end pt-1">
+                <button id="updatePasswordBtn" type="submit" class="inline-flex items-center gap-2 rounded-xl bg-[#240859] px-5 py-2.5 text-xs font-extrabold text-[#F7C927] shadow-sm transition-transform hover:-translate-y-0.5 dark:bg-[#F7C927] dark:text-[#1D0A45]">
+                  <span>Update Password</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- ===========================
+               CARD 4: APPEARANCE (DARK / LIGHT MODE)
+               =========================== -->
+          <section id="appearance" class="scroll-mt-28 rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm dark:border-white/10 dark:bg-[#240859] sm:p-6">
+            <div class="border-b border-[#240859]/10 pb-4 dark:border-white/10">
+              <h2 class="font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">Appearance</h2>
+              <p class="mt-0.5 text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Choose your preferred VexaGigs theme. Syncs instantly across the dashboard.</p>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <!-- Cream Light Mode Card -->
+              <button
+                id="selectLightThemeBtn"
+                type="button"
+                class="group rounded-2xl border-2 border-[#240859]/15 bg-white p-4 text-left transition-all hover:border-[#240859]/40 dark:border-white/10 dark:bg-[#1B0544]"
+              >
+                <div class="mb-3 flex h-20 items-end gap-2 overflow-hidden rounded-xl border border-[#240859]/12 bg-[#FBF0B8] p-3">
+                  <div class="h-10 w-1/3 rounded-lg bg-[#240859]"></div>
+                  <div class="h-14 flex-1 rounded-lg border border-[#240859]/12 bg-[#FFF9DC] p-2">
+                    <div class="h-2 w-10 rounded bg-[#240859]/40"></div>
+                    <div class="mt-1.5 h-2 w-16 rounded bg-[#F7C927]"></div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-sm font-extrabold text-[#1D0A45] dark:text-white">Cream Light Mode</span>
+                  <span id="lightActiveBadge" class="rounded-full bg-[#10B981]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#10B981]">Active</span>
+                </div>
+                <p class="mt-0.5 text-[11px] text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">#FBF0B8 &bull; #FFF9DC &bull; #240859</p>
+              </button>
+
+              <!-- Royal Purple Dark Mode Card -->
+              <button
+                id="selectDarkThemeBtn"
+                type="button"
+                class="group rounded-2xl border-2 border-[#240859]/15 bg-white p-4 text-left transition-all hover:border-[#240859]/40 dark:border-white/10 dark:bg-[#1B0544]"
+              >
+                <div class="mb-3 flex h-20 items-end gap-2 overflow-hidden rounded-xl border border-white/10 bg-[#1B0544] p-3">
+                  <div class="h-10 w-1/3 rounded-lg bg-[#F7C927]"></div>
+                  <div class="h-14 flex-1 rounded-lg border border-white/10 bg-[#240859] p-2">
+                    <div class="h-2 w-10 rounded bg-white/40"></div>
+                    <div class="mt-1.5 h-2 w-16 rounded bg-[#F7C927]"></div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-sm font-extrabold text-[#1D0A45] dark:text-white">Royal Purple Dark Mode</span>
+                  <span id="darkActiveBadge" class="hidden rounded-full bg-[#10B981]/15 px-2.5 py-0.5 text-[10px] font-bold text-[#10B981]">Active</span>
+                </div>
+                <p class="mt-0.5 text-[11px] text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">#1B0544 &bull; #240859 &bull; #F7C927</p>
+              </button>
+            </div>
+          </section>
+
+          <!-- ===========================
+               CARD 5: NOTIFICATIONS & PREFERENCES
+               =========================== -->
+          <section id="notifications" class="scroll-mt-28 rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm dark:border-white/10 dark:bg-[#240859] sm:p-6">
+            <div class="border-b border-[#240859]/10 pb-4 dark:border-white/10">
+              <h2 class="font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">Notifications &amp; Preferences</h2>
+              <p class="mt-0.5 text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Choose which alerts you want to receive from VexaGigs.</p>
+            </div>
+
+            <div class="mt-4 divide-y divide-[#240859]/10 dark:divide-white/10">
+              <div class="flex items-center justify-between gap-4 py-3.5">
+                <div>
+                  <p class="font-display text-sm font-bold text-[#1D0A45] dark:text-white">Gig &amp; Task Alerts</p>
+                  <p class="text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">New freelance, script writing, and test missions</p>
+                </div>
+                <button type="button" data-notif-key="gigs" role="switch" aria-checked="true" aria-label="Toggle Gig and Task Alerts" class="notif-toggle toggle-track relative h-7 w-12 shrink-0 rounded-full bg-[#10B981]">
+                  <span class="toggle-thumb absolute top-1 left-1 h-5 w-5 translate-x-5 rounded-full bg-white shadow"></span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-3.5">
+                <div>
+                  <p class="font-display text-sm font-bold text-[#1D0A45] dark:text-white">Trading Signal Alerts</p>
+                  <p class="text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Instant notifications when company signals go live</p>
+                </div>
+                <button type="button" data-notif-key="signals" role="switch" aria-checked="true" aria-label="Toggle Trading Signal Alerts" class="notif-toggle toggle-track relative h-7 w-12 shrink-0 rounded-full bg-[#10B981]">
+                  <span class="toggle-thumb absolute top-1 left-1 h-5 w-5 translate-x-5 rounded-full bg-white shadow"></span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-3.5">
+                <div>
+                  <p class="font-display text-sm font-bold text-[#1D0A45] dark:text-white">Payout &amp; Commission Updates</p>
+                  <p class="text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Withdrawals, approvals, and partnership credits</p>
+                </div>
+                <button type="button" data-notif-key="payouts" role="switch" aria-checked="true" aria-label="Toggle Payout and Commission Updates" class="notif-toggle toggle-track relative h-7 w-12 shrink-0 rounded-full bg-[#10B981]">
+                  <span class="toggle-thumb absolute top-1 left-1 h-5 w-5 translate-x-5 rounded-full bg-white shadow"></span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between gap-4 py-3.5">
+                <div>
+                  <p class="font-display text-sm font-bold text-[#1D0A45] dark:text-white">Marketing &amp; Platform Updates</p>
+                  <p class="text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Product announcements and feature releases</p>
+                </div>
+                <button type="button" data-notif-key="marketing" role="switch" aria-checked="false" aria-label="Toggle Marketing and Platform Updates" class="notif-toggle toggle-track relative h-7 w-12 shrink-0 rounded-full bg-[#240859]/20 dark:bg-white/15">
+                  <span class="toggle-thumb absolute top-1 left-1 h-5 w-5 rounded-full bg-white shadow"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===========================
+               CARD 6: SESSION & LOGOUT (Danger Zone)
+               =========================== -->
+          <section id="session-logout" class="scroll-mt-28 rounded-3xl border border-rose-500/25 bg-[#FFF9DC] p-5 shadow-sm dark:border-rose-500/25 dark:bg-[#240859] sm:p-6">
+            <div class="border-b border-rose-500/15 pb-4">
+              <h2 class="font-display text-lg font-extrabold text-rose-600 dark:text-rose-400">Session &amp; Logout</h2>
+              <p class="mt-0.5 text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Manage your active device session and account status.</p>
+            </div>
+
+            <div class="mt-4 space-y-4">
+              <div class="flex flex-col gap-3 rounded-2xl border border-rose-500/20 bg-white p-4 dark:bg-[#1B0544] sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p class="font-display text-sm font-bold text-[#1D0A45] dark:text-white">Sign Out of VexaGigs</p>
+                  <p class="text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Ends your current session on this browser safely.</p>
+                </div>
+                <button
+                  type="button"
+                  data-open-logout
+                  class="shrink-0 rounded-xl border border-rose-500 bg-rose-500/10 px-5 py-2.5 text-xs font-extrabold text-rose-600 transition-colors hover:bg-rose-500 hover:text-white dark:text-rose-400 dark:hover:text-white"
+                >
+                  Log Out
+                </button>
+              </div>
+
+              <div class="rounded-2xl border border-[#240859]/10 bg-white/60 p-4 dark:border-white/10 dark:bg-[#1B0544]/50">
+                <p class="font-display text-xs font-bold text-[#1D0A45] dark:text-white">Account Deactivation</p>
+                <p class="mt-0.5 text-xs leading-relaxed text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">
+                  To permanently deactivate or delete your VexaGigs account, please contact support so pending balances and partnership records can be settled first.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===========================
+       4. MOBILE FLOATING BOTTOM PILL NAV (< lg)
+       =========================== -->
+  <nav
+    aria-label="Mobile quick navigation"
+    class="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[#240859]/12 bg-white/92 p-1.5 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#240859]/94 lg:hidden"
+  >
+    <a href="index.html" aria-label="Home" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </a>
+    <a href="freelance.html" aria-label="Freelance" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    </a>
+    <a href="payouts.html" aria-label="Payouts" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+    </a>
+    <a href="settings.html" aria-current="page" class="flex items-center gap-1.5 rounded-full bg-[#240859] px-4 py-2 text-xs font-bold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <!-- ===========================
+       5. LOGOUT CONFIRMATION MODAL
+       =========================== -->
+  <div
+    id="logoutModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#150436]/75 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="logoutModalTitle"
+  >
+    <div class="modal-in relative w-full max-w-sm rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-6 text-center shadow-2xl dark:border-white/10 dark:bg-[#240859] sm:p-7">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400">
+        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+      </div>
+      <h2 id="logoutModalTitle" class="mt-4 font-display text-xl font-extrabold text-[#1D0A45] dark:text-white">
+        Sign Out?
+      </h2>
+      <p class="mt-2 text-sm text-[#3A2A66]/85 dark:text-[#EAE4FA]/80">
+        Are you sure you want to sign out of VexaGigs?
+      </p>
+      <div class="mt-6 flex items-center gap-3">
+        <button id="cancelLogoutBtn" type="button" class="flex-1 rounded-xl border border-[#240859]/15 bg-white py-2.5 text-xs font-bold text-[#1D0A45] transition-colors hover:bg-[#240859]/5 dark:border-white/15 dark:bg-[#1B0544] dark:text-white">
+          Cancel
+        </button>
+        <button id="confirmLogoutBtn" type="button" class="flex-1 rounded-xl bg-rose-600 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-rose-700">
+          Yes, Log Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-20 right-4 z-[120] flex flex-col gap-2 lg:bottom-6 lg:right-6" aria-live="polite"></div>
+
+  <!-- js -->
+  <script src="js/profile.js"></script>
+</body>
+</html>

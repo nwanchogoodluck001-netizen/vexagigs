@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vexa Freelance — VexaGigs US Branch Workspace</title>
+  <meta name="description" content="Verified USD gigs from global clients. Pick a brief, deliver, and get paid on VexaGigs." />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===========================
+       VEXAGIGS DUAL THEME TOKENS
+       =========================== */
+    :root,
+    [data-theme="light"] {
+      --bg-canvas: #FBF0B8;
+      --bg-surface: #FFF9DC;
+      --bg-surface-elevated: #FFFFFF;
+      --bg-header: rgba(251, 240, 184, 0.88);
+      --bg-sidebar: #FFF9DC;
+      --bg-bottom-nav: rgba(255, 255, 255, 0.92);
+      --bg-pill-active: #240859;
+      --text-pill-active: #F7C927;
+      --text-primary: #1D0A45;
+      --text-secondary: #3A2A66;
+      --text-muted: rgba(58, 42, 102, 0.72);
+      --border-subtle: rgba(36, 8, 89, 0.12);
+      --border-strong: rgba(36, 8, 89, 0.22);
+      --hover-bg: rgba(36, 8, 89, 0.06);
+      --btn-primary-bg: #240859;
+      --btn-primary-text: #FFFFFF;
+      --btn-primary-hover: #36127C;
+      --btn-tonal-bg: rgba(36, 8, 89, 0.06);
+      --btn-tonal-text: #1D0A45;
+      --btn-tonal-border: rgba(36, 8, 89, 0.18);
+      --payout-color: #047857;
+      --shadow-card: 0 14px 34px -20px rgba(29, 10, 69, 0.22);
+      --shadow-card-hover: 0 22px 44px -20px rgba(29, 10, 69, 0.30);
+      --accent-gold: #F7C927;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #1B0544;
+      --bg-surface: #240859;
+      --bg-surface-elevated: #2D0C6B;
+      --bg-header: rgba(27, 5, 68, 0.88);
+      --bg-sidebar: #160438;
+      --bg-bottom-nav: rgba(36, 8, 89, 0.94);
+      --bg-pill-active: #F7C927;
+      --text-pill-active: #1D0A45;
+      --text-primary: #FFFFFF;
+      --text-secondary: #EAE4FA;
+      --text-muted: rgba(234, 228, 250, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --hover-bg: rgba(255, 255, 255, 0.08);
+      --btn-primary-bg: #F7C927;
+      --btn-primary-text: #1D0A45;
+      --btn-primary-hover: #FFDA52;
+      --btn-tonal-bg: rgba(255, 255, 255, 0.08);
+      --btn-tonal-text: #FFFFFF;
+      --btn-tonal-border: rgba(255, 255, 255, 0.16);
+      --payout-color: #10B981;
+      --shadow-card: 0 18px 40px -22px rgba(0, 0, 0, 0.55);
+      --shadow-card-hover: 0 26px 48px -20px rgba(0, 0, 0, 0.7);
+      --accent-gold: #F7C927;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Surface Utility Classes */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    /* Job Card Hover Lift */
+    .job-card {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.25s ease;
+    }
+    .job-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Sidebar Navigation Links */
+    .nav-link {
+      color: var(--text-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .nav-link:hover {
+      background-color: var(--hover-bg);
+      color: var(--text-primary);
+    }
+    .nav-link.is-active {
+      background-color: var(--bg-pill-active);
+      color: var(--text-pill-active);
+      font-weight: 700;
+    }
+
+    /* Line Clamping */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Hide Horizontal Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      transition: background-color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+    }
+    .btn-primary:hover { background-color: var(--btn-primary-hover); transform: translateY(-1px); }
+
+    .btn-tonal {
+      background-color: var(--btn-tonal-bg);
+      color: var(--btn-tonal-text);
+      border: 1px solid var(--btn-tonal-border);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-tonal:hover { border-color: var(--border-strong); background-color: var(--hover-bg); }
+
+    /* Dropzone Active State */
+    .dropzone.is-dragover {
+      border-color: #F7C927;
+      background-color: rgba(247, 201, 39, 0.12);
+    }
+
+    /* Modal Entrance */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel { animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Toast Entrance */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-in { animation: toastIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 0.7s linear infinite; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ===========================
+       1. DESKTOP FIXED SIDEBAR (260px, hidden < lg)
+       =========================== -->
+  <aside
+    id="desktopSidebar"
+    aria-label="Workspace navigation"
+    class="fixed inset-y-0 left-0 z-40 hidden w-[260px] flex-col border-r lg:flex transition-colors duration-300"
+    style="background-color: var(--bg-sidebar); border-color: var(--border-subtle);"
+  >
+    <!-- Brand Mark -->
+    <div class="flex h-20 items-center gap-3 border-b px-6" style="border-color: var(--border-subtle);">
+      <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+        <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+        <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+        <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+        <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+        <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+      </svg>
+      <div class="leading-tight">
+        <span class="block font-display text-lg font-extrabold" style="color: var(--text-primary);">VexaGigs</span>
+        <span class="block text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <!-- All 10 Links -->
+    <nav class="flex-1 overflow-y-auto px-3 py-5 space-y-1">
+      <a href="index.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="freelance.html" aria-current="page" class="nav-link is-active flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Freelance</span>
+      </a>
+      <a href="/dashboard/scenarioX.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span>VexaGigs ScenarioX</span>
+      </a>
+      <a href="script-writing.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Script Writing</span>
+      </a>
+      <a href="ads-stream.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span>Advert Stream</span>
+      </a>
+      <a href="test-hub.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+        <span>App/Web Test</span>
+      </a>
+      <a href="trading.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Trading</span>
+      </a>
+
+      <a href="referrals.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Partnership</span>
+      </a>
+      <a href="/dashboard/payouts.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>VexaGigs Payout</span>
+      </a>
+      <a href="profile.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- Logout Separated at Bottom -->
+    <div class="border-t p-3" style="border-color: var(--border-subtle);">
+      <a href="../auth/login.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-500/10">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MOBILE SLIDE-OUT DRAWER (< lg) -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+  <aside
+    id="mobileDrawer"
+    aria-label="Mobile navigation drawer"
+    class="fixed inset-y-0 left-0 z-[60] flex w-72 -translate-x-full flex-col border-r shadow-2xl transition-transform duration-300 ease-out lg:hidden"
+    style="background-color: var(--bg-sidebar); border-color: var(--border-subtle);"
+  >
+    <div class="flex h-20 items-center justify-between border-b px-5" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2.5">
+        <svg class="h-8 w-8" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+        </svg>
+        <span class="font-display text-lg font-extrabold" style="color: var(--text-primary);">VexaGigs</span>
+      </div>
+      <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu" class="flex h-9 w-9 items-center justify-center rounded-full border" style="border-color: var(--border-subtle); color: var(--text-primary);">
+        &times;
+      </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <a href="index.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Dashboard</a>
+      <a href="freelance.html" aria-current="page" class="nav-link is-active flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm">Freelance</a>
+      <a href="/dashboard/scenarioX.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">VexaGigs ScenarioX</a>
+      <a href="script-writing.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Script Writing</a>
+      <a href="ads-stream.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Advert Stream</a>
+      <a href="test-hub.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">App/Web Test</a>
+      <a href="trading.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Trading</a>
+      <a href="/dashboard/referrals.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Partnership</a>
+      <a href="/dashboard/payouts.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">VexaGigs Payout</a>
+      <a href="profile.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Settings</a>
+    </nav>
+    <div class="border-t p-3" style="border-color: var(--border-subtle);">
+      <a href="../auth/login.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-500/10">Logout</a>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       2. FIXED FROSTED TOP HEADER
+       =========================== -->
+  <header
+    class="fixed top-0 left-0 right-0 z-30 flex h-16 items-center justify-between border-b px-4 backdrop-blur-md transition-colors duration-300 sm:px-6 lg:left-[260px] lg:h-20"
+    style="background-color: var(--bg-header); border-color: var(--border-subtle);"
+  >
+    <div class="flex items-center gap-3">
+      <button
+        id="openDrawerBtn"
+        type="button"
+        aria-label="Open navigation menu"
+        class="surface-elevated flex h-10 w-10 items-center justify-center rounded-full lg:hidden"
+        style="color: var(--text-primary);"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+
+      <div class="surface-elevated inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold" style="color: var(--text-primary);">
+        <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+        <span>US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- Light / Dark Mode Toggle -->
+      <button
+        id="themeToggleBtn"
+        type="button"
+        aria-label="Toggle light and dark theme"
+        class="surface-elevated flex h-10 w-10 items-center justify-center rounded-full transition-transform active:scale-95"
+        style="color: var(--text-primary);"
+      >
+        <svg id="sunIcon" class="hidden h-5 w-5 text-[#F7C927]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="moonIcon" class="h-5 w-5 text-[#240859]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <!-- Notification Bell -->
+      <div class="relative">
+        <button
+          id="notifBtn"
+          type="button"
+          aria-label="Notifications"
+          aria-expanded="false"
+          class="surface-elevated relative flex h-10 w-10 items-center justify-center rounded-full"
+          style="color: var(--text-primary);"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#F7C927] ring-2" style="--tw-ring-color: var(--bg-surface-elevated);"></span>
+        </button>
+        <div id="notifDropdown" class="surface-elevated absolute right-0 mt-2 hidden w-72 rounded-2xl p-4 shadow-2xl">
+          <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border-subtle);">
+            <span class="font-display text-sm font-bold" style="color: var(--text-primary);">Notifications</span>
+            <span class="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-bold text-[#10B981]">Live</span>
+          </div>
+          <p class="py-5 text-center text-xs" style="color: var(--text-muted);">
+            New verified client briefs and review updates appear here.
+          </p>
+        </div>
+      </div>
+
+      <!-- User Avatar Pill -->
+      <a href="profile.html" class="surface-elevated flex items-center gap-2 rounded-full p-1 pr-3" aria-label="User profile settings">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#240859] font-display text-xs font-extrabold text-[#F7C927]">
+          GZ
+        </span>
+        <span class="hidden text-xs font-bold sm:inline" style="color: var(--text-primary);">Guzy</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===========================
+       3. MAIN WORKSPACE CONTENT
+       =========================== -->
+  <main class="px-4 pt-24 pb-28 sm:px-6 lg:ml-[260px] lg:px-8 lg:pt-28 lg:pb-14">
+    <div class="mx-auto max-w-7xl space-y-6">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl" style="color: var(--text-primary);">
+            Vexa Freelance
+          </h1>
+          <p class="mt-1.5 max-w-2xl text-sm sm:text-base" style="color: var(--text-muted);">
+            Verified USD gigs from global clients. Pick a brief, deliver, and get paid.
+          </p>
+        </div>
+        <div class="surface-elevated inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-xs font-bold" style="color: var(--text-primary);">
+          <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+          <span id="liveCountPill" class="tabular-nums">6 gigs available</span>
+        </div>
+      </section>
+
+      <!-- Freelance Summary KPI Cards -->
+      <section class="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Freelance Summary">
+        <!-- Total Freelancing Income -->
+        <div class="surface-card rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+              Total Freelancing Income
+            </span>
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F7C927]/25 text-[#240859] dark:text-[#F7C927]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <p id="kpiFreelanceIncome" data-balance="freelance-total" class="font-display text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl" style="color: var(--text-primary);">
+            $0.00
+          </p>
+          <p class="mt-1 text-xs" style="color: var(--text-muted);">
+            Approved USD payouts
+          </p>
+        </div>
+
+        <!-- Total Job Done -->
+        <div class="surface-card rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+              Total Job Done
+            </span>
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#10B981]/15 text-[#10B981]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <p id="kpiJobsDone" data-stat="jobs-done" class="font-display text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl" style="color: var(--text-primary);">
+            0
+          </p>
+          <p class="mt-1 text-xs" style="color: var(--text-muted);">
+            Completed &amp; approved gigs
+          </p>
+        </div>
+
+        <!-- Total Pending Job -->
+        <div class="surface-card rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-0.5">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">
+              Total Pending Job
+            </span>
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#9E7CF4]/20 text-[#240859] dark:text-[#C4B5FD]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <p id="kpiJobsPending" data-stat="jobs-pending" class="font-display text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl" style="color: var(--text-primary);">
+            0
+          </p>
+          <p class="mt-1 text-xs" style="color: var(--text-muted);">
+            Applied &amp; awaiting review
+          </p>
+        </div>
+      </section>
+
+      <!-- Smart Filter Toolbar -->
+      <section class="surface-card rounded-3xl p-4 sm:p-5 space-y-4" aria-label="Filter and search gigs">
+        <!-- Row 1: Status Tabs + Search + Sort -->
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <!-- Status Tabs -->
+          <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-2xl p-1" style="background-color: var(--hover-bg);" role="tablist" aria-label="Job status filter">
+            <button type="button" data-status-tab="available" role="tab" aria-selected="true" class="status-tab whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition-all" style="background-color: var(--bg-pill-active); color: var(--text-pill-active);">
+              Available Gigs <span id="count-available" class="ml-1 opacity-80 tabular-nums">(6)</span>
+            </button>
+            <button type="button" data-status-tab="applied" role="tab" aria-selected="false" class="status-tab whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition-all" style="color: var(--text-secondary);">
+              Applied <span id="count-applied" class="ml-1 opacity-80 tabular-nums">(0)</span>
+            </button>
+            <button type="button" data-status-tab="submitted" role="tab" aria-selected="false" class="status-tab whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition-all" style="color: var(--text-secondary);">
+              Submitted <span id="count-submitted" class="ml-1 opacity-80 tabular-nums">(0)</span>
+            </button>
+          </div>
+
+          <!-- Search & Sort -->
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+            <div class="relative flex-1 sm:w-64">
+              <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2" style="color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search title, client, category..."
+                aria-label="Search freelance gigs"
+                class="surface-elevated w-full rounded-xl py-2.5 pl-10 pr-4 text-xs font-medium outline-none focus:ring-2 focus:ring-[#F7C927]"
+                style="color: var(--text-primary);"
+              />
+            </div>
+
+            <select
+              id="sortSelect"
+              aria-label="Sort gigs"
+              class="surface-elevated rounded-xl px-3.5 py-2.5 text-xs font-semibold outline-none focus:ring-2 focus:ring-[#F7C927]"
+              style="color: var(--text-primary);"
+            >
+              <option value="newest">Sort: Newest</option>
+              <option value="payout">Sort: Highest Payout</option>
+              <option value="ending">Sort: Ending Soon</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Horizontal Scrollable Category Filter Pills -->
+        <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5" role="group" aria-label="Category filters">
+          <button type="button" data-category="All" class="cat-pill whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition-all" style="background-color: var(--bg-pill-active); color: var(--text-pill-active);">All</button>
+          <button type="button" data-category="Research" class="cat-pill surface-elevated whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-all" style="color: var(--text-secondary);">Research</button>
+          <button type="button" data-category="Graphic Design" class="cat-pill surface-elevated whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-all" style="color: var(--text-secondary);">Graphic Design</button>
+          <!-- <button type="button" data-category="Write Script" class="cat-pill surface-elevated whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-all" style="color: var(--text-secondary);">Write Script</button> -->
+          <button type="button" data-category="Video & Social" class="cat-pill surface-elevated whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-all" style="color: var(--text-secondary);">Video &amp; Social</button>
+          <!-- <button type="button" data-category="Mobile-Only" class="cat-pill surface-elevated whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-all" style="color: var(--text-secondary);">Mobile-Only</button> -->
+        </div>
+      </section>
+
+      <!-- Job Card Grid (1-col mobile, 2-col tablet, 3-col xl) -->
+      <section aria-label="Freelance job listings">
+        <div id="jobsGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+
+        <!-- Strict Empty State Panel -->
+        <div id="emptyState" class="surface-card hidden rounded-3xl px-6 py-16 text-center">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl" style="background-color: var(--hover-bg); color: var(--text-primary);">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold" style="color: var(--text-primary);">No gigs match your current filters</h3>
+          <p class="mt-1.5 text-sm" style="color: var(--text-muted);">Try switching tabs, clearing your search query, or choosing another category.</p>
+          <button id="resetFiltersBtn" type="button" class="btn-primary mt-5 rounded-full px-6 py-2.5 text-xs font-bold">
+            Reset Filters
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===========================
+       4. MOBILE FLOATING BOTTOM PILL NAV (< lg)
+       =========================== -->
+  <nav
+    aria-label="Mobile quick navigation"
+    class="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1.5 rounded-full border p-1.5 shadow-2xl backdrop-blur-xl lg:hidden"
+    style="background-color: var(--bg-bottom-nav); border-color: var(--border-subtle);"
+  >
+    <a href="index.html" aria-label="Home" class="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-black/5" style="color: var(--text-secondary);">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </a>
+    <a href="freelance.html" aria-current="page" class="flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold" style="background-color: var(--bg-pill-active); color: var(--text-pill-active);">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <span>Freelance</span>
+    </a>
+    <a href="/dashboard/payouts.html" aria-label="VexaGigs Payout" class="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-black/5" style="color: var(--text-secondary);">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+    </a>
+    <a href="profile.html" aria-label="Settings" class="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-black/5" style="color: var(--text-secondary);">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+    </a>
+  </nav>
+
+  <!-- ===========================
+       5. JOB DETAIL MODAL
+       =========================== -->
+  <div id="detailModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-[#150436]/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-panel surface-elevated relative w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 shadow-2xl sm:p-8">
+      <button id="closeDetailModal" type="button" aria-label="Close job details" class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border text-lg" style="border-color: var(--border-subtle); color: var(--text-primary);">&times;</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       6. SUBMIT JOB MODAL
+       =========================== -->
+  <div id="submitModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-[#150436]/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-panel surface-elevated relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl p-6 shadow-2xl sm:p-8">
+      <button id="closeSubmitModal" type="button" aria-label="Close submission form" class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border text-lg" style="border-color: var(--border-subtle); color: var(--text-primary);">&times;</button>
+
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/15 px-3 py-1 text-[11px] font-bold text-[#10B981]">
+        Verified Review &bull; USD Payout
+      </span>
+      <h2 id="submitModalTitle" class="mt-3 font-display text-2xl font-extrabold" style="color: var(--text-primary);">Submit Job</h2>
+      <p id="submitJobSubtitle" class="mt-1 text-xs font-medium" style="color: var(--text-muted);"></p>
+
+      <form id="submitJobForm" class="mt-6 space-y-4">
+        <div>
+          <label for="deliverableLink" class="mb-1.5 block text-xs font-bold" style="color: var(--text-primary);">Deliverable Link (Google Drive / Figma / Canva / Notion)</label>
+          <input
+            id="deliverableLink"
+            type="url"
+            required
+            placeholder="https://drive.google.com/..."
+            class="surface-card w-full rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#F7C927]"
+            style="color: var(--text-primary);"
+          />
+        </div>
+
+        <div>
+          <label for="briefNotes" class="mb-1.5 block text-xs font-bold" style="color: var(--text-primary);">Brief Notes</label>
+          <textarea
+            id="briefNotes"
+            rows="3"
+            placeholder="Add any helpful notes, links, or context for the client reviewer..."
+            class="surface-card w-full resize-none rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#F7C927]"
+            style="color: var(--text-primary);"
+          ></textarea>
+        </div>
+
+        <!-- Optional Drag-and-Drop File Upload Zone -->
+        <div>
+          <span class="mb-1.5 block text-xs font-bold" style="color: var(--text-primary);">Optional Attachment <span class="font-normal" style="color: var(--text-muted);">(.pdf, .png, .jpg, .zip &bull; max 10MB)</span></span>
+          <div
+            id="uploadDropzone"
+            class="dropzone flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-6 text-center transition-all"
+            style="border-color: var(--border-strong); background-color: var(--hover-bg);"
+            role="button"
+            tabindex="0"
+            aria-label="Upload optional deliverable file"
+          >
+            <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.zip" class="hidden" />
+            <svg class="h-7 w-7 text-[#F7C927]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            <p class="mt-2 text-xs font-semibold" style="color: var(--text-primary);">Drop file here or <span class="underline decoration-[#F7C927] decoration-2">browse</span></p>
+          </div>
+          <!-- File Preview Pill -->
+          <div id="filePreviewPill" class="mt-2.5 hidden items-center justify-between gap-2 rounded-xl border px-3.5 py-2" style="border-color: var(--border-subtle); background-color: var(--hover-bg);">
+            <span id="filePreviewName" class="truncate text-xs font-semibold" style="color: var(--text-primary);"></span>
+            <button id="removeFileBtn" type="button" aria-label="Remove attached file" class="text-xs font-bold text-rose-500 hover:underline">Remove</button>
+          </div>
+        </div>
+
+        <button id="confirmSubmitBtn" type="submit" class="btn-primary flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold">
+          <span>Submit Work for Review &rarr;</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===========================
+       7. TOAST NOTIFICATION CONTAINER
+       =========================== -->
+  <div id="toastContainer" class="fixed bottom-20 right-4 z-[120] flex flex-col gap-2 lg:bottom-6 lg:right-6" aria-live="polite"></div>
+
+
+  <!-- js -->
+  <script src="js/freelance.js"></script>
+</body>
+</html>

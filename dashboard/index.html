@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — VexaGigs US Branch Workspace</title>
+  <meta name="description" content="VexaGigs user dashboard. Work directly with companies in the US and get paid in USD." />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===========================
+       VEXAGIGS DUAL THEME TOKENS
+       =========================== */
+    :root,
+    [data-theme="light"] {
+      --bg-canvas: #FBF0B8;
+      --bg-surface: #FFF9DC;
+      --bg-surface-elevated: #FFFFFF;
+      --bg-header: rgba(251, 240, 184, 0.86);
+      --bg-sidebar: #FFF9DC;
+      --bg-bottom-nav: rgba(255, 255, 255, 0.90);
+      --bg-pill-active: #240859;
+      --text-pill-active: #F7C927;
+      --text-primary: #1D0A45;
+      --text-secondary: #3A2A66;
+      --text-muted: rgba(58, 42, 102, 0.72);
+      --border-subtle: rgba(36, 8, 89, 0.12);
+      --border-strong: rgba(36, 8, 89, 0.22);
+      --hover-bg: rgba(36, 8, 89, 0.06);
+      --notch-bg: #FBF0B8;
+      --card-action-bg: #110726;
+      --card-action-text: #FFFFFF;
+      --card-action-plus-bg: #FFFFFF;
+      --card-action-plus-text: #110726;
+      --shadow-card: 0 18px 42px -22px rgba(29, 10, 69, 0.24);
+      --accent-gold: #F7C927;
+      --accent-purple: #240859;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #1B0544;
+      --bg-surface: #240859;
+      --bg-surface-elevated: #2D0C6B;
+      --bg-header: rgba(27, 5, 68, 0.86);
+      --bg-sidebar: #160438;
+      --bg-bottom-nav: rgba(36, 8, 89, 0.92);
+      --bg-pill-active: #F7C927;
+      --text-pill-active: #1D0A45;
+      --text-primary: #FFFFFF;
+      --text-secondary: #EAE4FA;
+      --text-muted: rgba(234, 228, 250, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --hover-bg: rgba(255, 255, 255, 0.08);
+      --notch-bg: #1B0544;
+      --card-action-bg: #FFFFFF;
+      --card-action-text: #1D0A45;
+      --card-action-plus-bg: #240859;
+      --card-action-plus-text: #F7C927;
+      --shadow-card: 0 22px 46px -22px rgba(0, 0, 0, 0.6);
+      --accent-gold: #F7C927;
+      --accent-purple: #7C3AED;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Surface utility classes */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .surface-elevated {
+      background-color: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    /* Sidebar active pill */
+    .nav-link {
+      color: var(--text-secondary);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .nav-link:hover {
+      background-color: var(--hover-bg);
+      color: var(--text-primary);
+    }
+    .nav-link.is-active {
+      background-color: var(--bg-pill-active);
+      color: var(--text-pill-active);
+      font-weight: 700;
+    }
+
+    /* Carousel scroll snap */
+    .income-carousel {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      padding: 0.25rem 0.15rem 0.75rem;
+    }
+    .income-carousel::-webkit-scrollbar { display: none; }
+
+    .income-slide {
+      scroll-snap-align: start;
+      flex: 0 0 92%;
+    }
+    @media (min-width: 640px) {
+      .income-slide { flex: 0 0 430px; }
+    }
+
+    /* Signature Stacked Card with Bottom-Right Notched Cutout Pill */
+    .vexa-card-stack {
+      position: relative;
+      padding-top: 2.35rem;
+    }
+    .vexa-card-backing {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5.5rem;
+      border-radius: 1.5rem 1.5rem 0 0;
+      background: linear-gradient(100deg, #F7C927 0%, #FFE169 100%);
+      color: #1D0A45;
+      padding: 0.85rem 1.35rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px -12px rgba(247, 201, 39, 0.45);
+    }
+    .vexa-card-front {
+      position: relative;
+      border-radius: 1.5rem;
+      background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 48%, #240859 100%);
+      color: #FFFFFF;
+      padding: 1.35rem 1.4rem 1.5rem;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 34px -16px rgba(36, 8, 89, 0.55);
+      overflow: hidden;
+    }
+    /* Notched bottom-right cutout container matching the reference card */
+    .card-notch-wrap {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      background-color: var(--notch-bg);
+      padding: 0.55rem 0.5rem 0.35rem 0.7rem;
+      border-top-left-radius: 1.75rem;
+      transition: background-color 0.28s ease;
+    }
+    .card-notch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      background-color: var(--card-action-bg);
+      color: var(--card-action-text);
+      padding: 0.45rem 0.95rem 0.45rem 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.18s ease, background-color 0.28s ease, color 0.28s ease;
+    }
+    .card-notch-btn:hover { transform: translateY(-1px); }
+    .card-notch-plus {
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 9999px;
+      background-color: var(--card-action-plus-bg);
+      color: var(--card-action-plus-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    /* Hide scrollbar for Company Work strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Live Testimony Feed Slide-in Animation */
+    @keyframes feedPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .feed-row-new {
+      animation: feedPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pulsing green dot */
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    .live-dot {
+      animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .feed-row-new, .live-dot { animation: none !important; }
+      .income-carousel { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ===========================
+       1. DESKTOP FIXED SIDEBAR (Hidden on < lg)
+       =========================== -->
+  <aside
+    id="desktopSidebar"
+    aria-label="Workspace navigation"
+    class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r lg:flex transition-colors duration-300"
+    style="background-color: var(--bg-sidebar); border-color: var(--border-subtle);"
+  >
+    <!-- Brand Mark -->
+    <div class="flex h-20 items-center gap-3 border-b px-6" style="border-color: var(--border-subtle);">
+      <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+        <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+        <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+        <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+        <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+        <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+      </svg>
+      <div class="leading-tight">
+        <span class="block font-display text-lg font-extrabold" style="color: var(--text-primary);">VexaGigs</span>
+        <span class="block text-[10px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 overflow-y-auto px-3 py-5 space-y-1">
+      <a href="index.html" class="nav-link is-active flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="freelance.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Freelance</span>
+      </a>
+      <a href="/dashboard/scenarioX.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span>VexaGigs ScenarioX</span>
+      </a>
+      <a href="script-writing.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Script Writing</span>
+      </a>
+      <a href="ads-stream.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span>Advert Stream</span>
+      </a>
+      <a href="test-hub.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+        <span>App/Web Test</span>
+      </a>
+      <a href="trading.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Trading</span>
+      </a>
+         <a href="referrals.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium ">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Partnership</span>
+      </a>      
+      <a href="/dashboard/payouts.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>VexaGigs Payout</span>
+      </a>
+      <a href="profile.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- Logout (separated at bottom) -->
+    <div class="border-t p-3" style="border-color: var(--border-subtle);">
+      <a href="../auth/login.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-500/10">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MOBILE SLIDE-OUT DRAWER (< lg) -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+  <aside
+    id="mobileDrawer"
+    aria-label="Mobile navigation drawer"
+    class="fixed inset-y-0 left-0 z-[60] flex w-72 -translate-x-full flex-col border-r shadow-2xl transition-transform duration-300 ease-out lg:hidden"
+    style="background-color: var(--bg-sidebar); border-color: var(--border-subtle);"
+  >
+    <div class="flex h-20 items-center justify-between border-b px-5" style="border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2.5">
+        <svg class="h-8 w-8" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+        </svg>
+        <span class="font-display text-lg font-extrabold" style="color: var(--text-primary);">VexaGigs</span>
+      </div>
+      <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu" class="flex h-9 w-9 items-center justify-center rounded-full border" style="border-color: var(--border-subtle); color: var(--text-primary);">
+        &times;
+      </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <a href="index.html" class="nav-link is-active flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm">Dashboard</a>
+      <a href="freelance.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Freelance</a>
+      <a href="/dashboard/scenarioX.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">VexaGigs ScenarioX</a>
+      <a href="script-writing.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Script Writing</a>
+      <a href="ads-stream.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Advert Stream</a>
+      <a href="test-hub.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">App/Web Test</a>
+      <a href="trading.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Trading</a>
+      <a href="referrals.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Partnership</a>
+      <a href="/dashboard/payouts.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">VexaGigs Payout</a>
+      <a href="profile.html" class="nav-link flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium">Settings</a>
+    </nav>
+    <div class="border-t p-3" style="border-color: var(--border-subtle);">
+      <a href="../auth/login.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-500/10">Logout</a>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       2. FIXED TOP HEADER
+       =========================== -->
+  <header
+    class="fixed top-0 left-0 right-0 z-30 flex h-16 items-center justify-between border-b px-4 backdrop-blur-md transition-colors duration-300 sm:px-6 lg:left-64 lg:h-20"
+    style="background-color: var(--bg-header); border-color: var(--border-subtle);"
+  >
+    <div class="flex items-center gap-3">
+      <!-- Hamburger Drawer Trigger (< lg) -->
+      <button
+        id="openDrawerBtn"
+        type="button"
+        aria-label="Open navigation menu"
+        class="surface-elevated flex h-10 w-10 items-center justify-center rounded-full lg:hidden"
+        style="color: var(--text-primary);"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+
+      <!-- Subtle US Branch Status Pill -->
+      <div class="surface-elevated inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold" style="color: var(--text-primary);">
+        <span class="h-2 w-2 rounded-full bg-[#F7C927]"></span>
+        <span>US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <!-- Header Right Actions -->
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- Light / Dark Mode Toggle (Cream <-> Royal Purple) -->
+      <button
+        id="themeToggleBtn"
+        type="button"
+        aria-label="Switch to Dark Mode"
+        title="Toggle Cream Light / Royal Purple Dark Mode"
+        class="surface-elevated flex h-10 w-10 items-center justify-center rounded-full transition-transform active:scale-95"
+        style="color: var(--text-primary);"
+      >
+        <!-- Sun Icon (shown in Dark Mode) -->
+        <svg id="sunIcon" class="hidden h-5 w-5 text-[#F7C927]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <!-- Moon Icon (shown in Light Mode) -->
+        <svg id="moonIcon" class="h-5 w-5 text-[#240859]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <!-- Notification Bell Dropdown -->
+      <div class="relative">
+        <button
+          id="notifBtn"
+          type="button"
+          aria-label="Notifications"
+          aria-expanded="false"
+          class="surface-elevated relative flex h-10 w-10 items-center justify-center rounded-full"
+          style="color: var(--text-primary);"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#F7C927] ring-2" style="--tw-ring-color: var(--bg-surface-elevated);"></span>
+        </button>
+        <div
+          id="notifDropdown"
+          class="surface-elevated absolute right-0 mt-2 hidden w-72 rounded-2xl p-4 shadow-2xl"
+        >
+          <div class="flex items-center justify-between pb-2.5 border-b" style="border-color: var(--border-subtle);">
+            <span class="font-display text-sm font-bold" style="color: var(--text-primary);">Notifications</span>
+            <span class="rounded-full bg-[#F7C927]/25 px-2 py-0.5 text-[10px] font-bold" style="color: var(--text-primary);">Live</span>
+          </div>
+          <p class="py-5 text-center text-xs" style="color: var(--text-muted);">
+            No new notifications yet. Completed US tasks and payouts will appear here.
+          </p>
+        </div>
+      </div>
+
+      <!-- User Profile Avatar Pill + Dropdown -->
+      <div class="relative">
+        <button
+          id="profileBtn"
+          type="button"
+          aria-label="Open profile menu"
+          aria-expanded="false"
+          class="surface-elevated flex items-center gap-2 rounded-full p-1 pr-3"
+        >
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#240859] font-display text-xs font-extrabold text-[#F7C927]">
+            GZ
+          </span>
+          <span class="hidden text-xs font-bold sm:inline" data-user-name style="color: var(--text-primary);">Guzy</span>
+        </button>
+        <div
+          id="profileDropdown"
+          class="surface-elevated absolute right-0 mt-2 hidden w-48 rounded-2xl p-2 shadow-2xl"
+        >
+          <a href="profile.html" class="block rounded-xl px-3.5 py-2 text-xs font-semibold hover:bg-black/5" style="color: var(--text-primary);">Settings</a>
+          <a href="/dashboard/payouts.html" class="block rounded-xl px-3.5 py-2 text-xs font-semibold hover:bg-black/5" style="color: var(--text-primary);">VexaGigs Payout</a>
+          <hr class="my-1.5" style="border-color: var(--border-subtle);" />
+          <a href="../auth/login.html" class="block rounded-xl px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-500/10">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===========================
+       3. MAIN DASHBOARD CONTENT
+       =========================== -->
+  <main class="px-4 pt-24 pb-28 sm:px-6 lg:ml-64 lg:px-8 lg:pt-28 lg:pb-12">
+    <div class="mx-auto max-w-6xl space-y-8">
+
+      <!-- Time-Aware Greeting -->
+      <section aria-label="Greeting">
+        <h1 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl" style="color: var(--text-primary);">
+          <span id="greetingText">Good morning</span>, <span data-user-name>Guzy</span>
+        </h1>
+        <p class="mt-1 text-sm sm:text-base" style="color: var(--text-muted);">
+          Let's track your earnings and US company jobs.
+        </p>
+      </section>
+
+      <!-- Stacked Signature Income Card Slideshow (7 Cards) -->
+      <section aria-label="Income cards slideshow">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="font-display text-base font-bold sm:text-lg" style="color: var(--text-primary);">Income Overview</h2>
+          <div class="hidden items-center gap-2 sm:flex">
+            <button id="slidePrevBtn" type="button" aria-label="Previous card" class="surface-elevated flex h-9 w-9 items-center justify-center rounded-full" style="color: var(--text-primary);">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button id="slideNextBtn" type="button" aria-label="Next card" class="surface-elevated flex h-9 w-9 items-center justify-center rounded-full" style="color: var(--text-primary);">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="incomeCarousel" class="income-carousel"></div>
+
+        <!-- Slide Indicator Dots -->
+        <div id="carouselDots" class="mt-2 flex items-center justify-center gap-2" role="tablist" aria-label="Select income card"></div>
+      </section>
+
+      <!-- "Company Work" Action Card -->
+      <section aria-label="Company Work" class="surface-card rounded-3xl p-5 sm:p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="font-display text-base font-bold sm:text-lg" style="color: var(--text-primary);">Company Work</h2>
+          <a href="freelance.html" class="text-xs font-bold underline decoration-[#F7C927] decoration-2 underline-offset-2" style="color: var(--text-secondary);">Explore all</a>
+        </div>
+
+        <div class="no-scrollbar flex gap-4 overflow-x-auto pb-1 sm:grid sm:grid-cols-4 sm:overflow-visible lg:grid-cols-7">
+          <a href="freelance.html" class="group flex shrink-0 flex-col items-center gap-2 w-20 sm:w-auto">
+            <span class="surface-elevated flex h-14 w-14 items-center justify-center rounded-full transition-transform group-hover:-translate-y-1 group-hover:bg-[#240859] group-hover:text-[#F7C927]" style="color: var(--text-primary);">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </span>
+            <span class="text-center text-xs font-semibold" style="color: var(--text-secondary);">Freelance</span>
+          </a>
+          <a href="dropshipping.html" class="group flex shrink-0 flex-col items-center gap-2 w-20 sm:w-auto">
+            <span class="surface-elevated flex h-14 w-14 items-center justify-center rounded-full transition-transform group-hover:-translate-y-1 group-hover:bg-[#240859] group-hover:text-[#F7C927]" style="color: var(--text-primary);">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            <span class="text-center text-xs font-semibold" style="color: var(--text-secondary);">ScenarioX</span>
+          </a>
+          <a href="script-writing.html" class="group flex shrink-0 flex-col items-center gap-2 w-20 sm:w-auto">
+            <span class="surface-elevated flex h-14 w-14 items-center justify-center rounded-full transition-transform group-hover:-translate-y-1 group-hover:bg-[#240859] group-hover:text-[#F7C927]" style="color: var(--text-primary);">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <span class="text-center text-xs font-semibold" style="color: var(--text-secondary);">Script Writing</span>
+          </a>
+          <a href="ads-stream.html" class="group flex shrink-0 flex-col items-center gap-2 w-20 sm:w-auto">
+            <span class="surface-elevated flex h-14 w-14 items-center justify-center rounded-full transition-transform group-hover:-translate-y-1 group-hover:bg-[#240859] group-hover:text-[#F7C927]" style="color: var(--text-primary);">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            </span>
+            <span class="text-center text-xs font-semibold" style="color: var(--text-secondary);">Advert Stream</span>
+          </a>
+          <a href="test-hub.html" class="group flex shrink-0 flex-col items-center gap-2 w-20 sm:w-auto">
+            <span class="surface-elevated flex h-14 w-14 items-center justify-center rounded-full transition-transform group-hover:-translate-y-1 group-hover:bg-[#240859] group-hover:text-[#F7C927]" style="color: var(--text-primary);">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+            </span>
+            <span class="text-center text-xs font-semibold" style="color: var(--text-secondary);">App/Web Test</span>
+          </a>
+          <a href="trading.html" class="group flex shrink-0 flex-col items-center gap-2 w-20 sm:w-auto">
+            <span class="surface-elevated flex h-14 w-14 items-center justify-center rounded-full transition-transform group-hover:-translate-y-1 group-hover:bg-[#240859] group-hover:text-[#F7C927]" style="color: var(--text-primary);">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+            <span class="text-center text-xs font-semibold" style="color: var(--text-secondary);">Trading</span>
+          </a>
+          <a href="/dashboard/payouts.html" class="group flex shrink-0 flex-col items-center gap-2 w-20 sm:w-auto">
+            <span class="surface-elevated flex h-14 w-14 items-center justify-center rounded-full transition-transform group-hover:-translate-y-1 group-hover:bg-[#F7C927] group-hover:text-[#1D0A45]" style="color: var(--text-primary);">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </span>
+            <span class="text-center text-xs font-semibold" style="color: var(--text-secondary);">Payout</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- "Company Testimony Hub" (Live Auto-Popping Withdrawal Feed — 80 Unique Entries) -->
+      <section aria-label="Company Testimony Hub" class="surface-card rounded-3xl p-5 sm:p-6">
+        <div class="mb-4 flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-base font-bold sm:text-lg" style="color: var(--text-primary);">Company Testimony Hub</h2>
+            <p class="text-xs" style="color: var(--text-muted);">Global verified withdrawals across US partner companies (hover to pause)</p>
+          </div>
+          <span class="inline-flex shrink-0 items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-bold text-emerald-600">
+            <span class="live-dot h-2 w-2 rounded-full bg-emerald-500"></span>
+            Live Payouts
+          </span>
+        </div>
+
+        <div
+          id="testimonyFeed"
+          class="max-h-[400px] overflow-y-auto pr-1 space-y-2.5"
+          aria-live="polite"
+        ></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===========================
+       4. MOBILE FLOATING BOTTOM PILL NAV (< lg)
+       =========================== -->
+  <nav
+    aria-label="Mobile quick navigation"
+    class="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1.5 rounded-full border p-1.5 shadow-2xl backdrop-blur-xl lg:hidden"
+    style="background-color: var(--bg-bottom-nav); border-color: var(--border-subtle);"
+  >
+    <a href="index.html" class="flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold" style="background-color: var(--bg-pill-active); color: var(--text-pill-active);">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="freelance.html" aria-label="Company Work" class="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-black/5" style="color: var(--text-secondary);">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    </a>
+    <a href="/dashboard/payouts.html" aria-label="VexaGigs Payout" class="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-black/5" style="color: var(--text-secondary);">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+    </a>
+    <a href="profile.html" aria-label="Profile Settings" class="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-black/5" style="color: var(--text-secondary);">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+    </a>
+  </nav>
+
+  <!-- ===========================
+       5. WELCOME POP-UP MODAL (sessionStorage)
+       =========================== -->
+  <div
+    id="welcomeModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#150436]/70 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcomeModalTitle"
+  >
+    <div class="surface-card w-full max-w-md rounded-3xl p-7 text-center shadow-2xl sm:p-8">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#240859] text-[#F7C927] shadow-lg">
+        <svg class="h-9 w-9" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#F7C927" fill-opacity="0.88"/>
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#F7C927" fill-opacity="0.88"/>
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#F7C927" fill-opacity="0.88"/>
+        </svg>
+      </div>
+      <h2 id="welcomeModalTitle" class="mt-5 font-display text-2xl font-extrabold" style="color: var(--text-primary);">
+        Welcome to VexaGigs!
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed" style="color: var(--text-secondary);">
+        Work directly with companies in the US and get paid in dollars. Explore all earning opportunities in your workspace&mdash;and don't forget to share this opportunity with your friends and family.
+      </p>
+
+      <label for="dontShowAgain" class="mt-5 inline-flex cursor-pointer items-center gap-2 text-xs font-medium" style="color: var(--text-muted);">
+        <input id="dontShowAgain" type="checkbox" class="h-4 w-4 rounded accent-[#240859]" />
+        Don't show again this session
+      </label>
+
+      <button
+        id="welcomeDismissBtn"
+        type="button"
+        class="mt-5 w-full rounded-full bg-[#240859] py-3.5 text-sm font-bold text-[#F7C927] shadow-lg transition-transform hover:-translate-y-0.5 hover:bg-[#2E0C6E]"
+      >
+        Got it, Let's Work &rarr;
+      </button>
+    </div>
+  </div>
+
+
+  <!-- js -->
+  <script src="js/app.js"></script>
+</body>
+</html>

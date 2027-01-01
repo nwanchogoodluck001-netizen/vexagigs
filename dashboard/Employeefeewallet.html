@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Dollar Wallet — VexaGigs</title>
+  <meta name="description" content="View your converted USD onboarding balance and finalize your employment at VexaGigs." />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            vexa: {
+              cream: '#FBF0B8',
+              creamSoft: '#FFF9DC',
+              purple: '#240859',
+              purpleDeep: '#1B0544',
+              ink: '#1D0A45',
+              inkMuted: '#3A2A66',
+              gold: '#F7C927',
+              violet: '#9E7CF4',
+              emerald: '#10B981',
+              rose: '#F43F5E',
+              amber: '#F59E0B',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===========================
+       VEXAGIGS DUAL THEME TOKENS
+       =========================== */
+    :root {
+      --bg-canvas: #FBF0B8;
+      --bg-surface: #FFF9DC;
+      --bg-surface-elevated: #FFFFFF;
+      --border-hairline: rgba(36, 8, 89, 0.12);
+      --text-primary: #1D0A45;
+      --text-secondary: #3A2A66;
+    }
+
+    html.dark {
+      --bg-canvas: #1B0544;
+      --bg-surface: #240859;
+      --bg-surface-elevated: #2D0C6B;
+      --border-hairline: rgba(255, 255, 255, 0.10);
+      --text-primary: #FFFFFF;
+      --text-secondary: #EAE4FA;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Toast entrance */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-in { animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Spinner */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 0.7s linear infinite; }
+
+    /* Status pulse */
+    @keyframes statusPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+    .status-dot-pulse { animation: statusPulse 1.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ===========================
+       1. DESKTOP FIXED SIDEBAR (All 12 Links)
+       =========================== -->
+  <aside
+    aria-label="Workspace navigation"
+    class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-[#240859]/12 bg-[#FFF9DC] transition-colors duration-300 dark:border-white/10 dark:bg-[#160438] lg:flex"
+  >
+    <!-- Brand Mark -->
+    <div class="flex h-20 items-center gap-3 border-b border-[#240859]/12 px-6 dark:border-white/10">
+      <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+        <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+        <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+        <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+        <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+        <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+      </svg>
+      <div class="leading-tight">
+        <span class="block font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">VexaGigs</span>
+        <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#3A2A66]/70 dark:text-[#EAE4FA]/65">US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <!-- All 12 Navigation Links -->
+    <nav class="flex-1 overflow-y-auto px-3 py-5 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="freelance.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Freelance</span>
+      </a>
+      <a href="scenarioX.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>ScenarioX</span>
+      </a>
+      <a href="script-writing.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Script Writing</span>
+      </a>
+      <a href="ads-stream.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span>Advert Stream</span>
+      </a>
+      <a href="test-hub.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+        <span>App/Web Test</span>
+      </a>
+      <a href="trading.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Trading</span>
+      </a>
+      <a href="referrals.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Partnership</span>
+      </a>
+      <a href="payouts.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>Payouts</span>
+      </a>
+      <a href="/dashboard/profile.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Settings</span>
+      </a>
+      <a href="Employeefee.html" class="mt-2 flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Onboarding Fee</span>
+      </a>
+      <a href="Employeefeewallet.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-[#240859] px-3.5 py-2.5 text-sm font-bold text-[#F7C927] shadow-sm dark:bg-[#F7C927] dark:text-[#1D0A45]">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/></svg>
+        <span>Employee Wallet</span>
+      </a>
+    </nav>
+
+    <!-- Logout Separated at Bottom -->
+    <div class="border-t border-[#240859]/12 p-3 dark:border-white/10">
+      <a href="../auth/login.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MOBILE SLIDE-OUT DRAWER (< lg) -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+  <aside
+    id="mobileDrawer"
+    aria-label="Mobile navigation drawer"
+    class="fixed inset-y-0 left-0 z-[60] flex w-72 -translate-x-full flex-col border-r border-[#240859]/12 bg-[#FFF9DC] shadow-2xl transition-transform duration-300 ease-out dark:border-white/10 dark:bg-[#160438] lg:hidden"
+  >
+    <div class="flex h-20 items-center justify-between border-b border-[#240859]/12 px-5 dark:border-white/10">
+      <div class="flex items-center gap-2.5">
+        <svg class="h-8 w-8" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+        </svg>
+        <span class="font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">VexaGigs</span>
+      </div>
+      <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#240859]/15 text-lg text-[#1D0A45] dark:border-white/15 dark:text-white">
+        &times;
+      </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <a href="index.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Dashboard</a>
+      <a href="freelance.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Freelance</a>
+      <a href="scenarioX.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">ScenarioX</a>
+      <a href="script-writing.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Script Writing</a>
+      <a href="ads-stream.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Advert Stream</a>
+      <a href="test-hub.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">App/Web Test</a>
+      <a href="trading.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Trading</a>
+      <a href="referrals.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Partnership</a>
+      <a href="payouts.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Payouts</a>
+      <a href="/dashboard/settings.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Settings</a>
+      <a href="Employeefee.html" class="mt-2 block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Onboarding Fee</a>
+      <a href="/dashboard/employeefeewallet.html" aria-current="page" class="block rounded-xl bg-[#240859] px-3.5 py-2.5 text-sm font-bold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">Employee Wallet</a>
+    </nav>
+    <div class="border-t border-[#240859]/12 p-3 dark:border-white/10">
+      <a href="../auth/login.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-500/10 dark:text-rose-400">Logout</a>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       2. FIXED FROSTED TOP HEADER
+       =========================== -->
+  <header class="fixed top-0 left-0 right-0 z-30 flex h-16 items-center justify-between border-b border-[#240859]/12 bg-[#FBF0B8]/85 px-4 backdrop-blur-md transition-colors duration-300 dark:border-white/10 dark:bg-[#1B0544]/85 sm:px-6 lg:left-64 lg:h-20">
+    <div class="flex items-center gap-3">
+      <button
+        id="openDrawerBtn"
+        type="button"
+        aria-label="Open navigation menu"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-[#240859]/12 bg-white text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white lg:hidden"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#240859]/12 bg-white px-3.5 py-1.5 text-xs font-bold text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white">
+        <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+        <span>US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- Light / Dark Mode Toggle -->
+      <button
+        id="themeToggleBtn"
+        type="button"
+        aria-label="Toggle light and dark theme"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-[#240859]/12 bg-white text-[#1D0A45] shadow-sm transition-transform active:scale-95 dark:border-white/10 dark:bg-[#240859] dark:text-[#F7C927]"
+      >
+        <svg id="sunIcon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="moonIcon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <!-- Notification Bell -->
+      <div class="relative">
+        <button
+          id="notifBtn"
+          type="button"
+          aria-label="Notifications"
+          aria-expanded="false"
+          class="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#240859]/12 bg-white text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#F7C927] ring-2 ring-white dark:ring-[#240859]"></span>
+        </button>
+        <div id="notifDropdown" class="absolute right-0 mt-2 hidden w-72 rounded-2xl border border-[#240859]/12 bg-white p-4 shadow-2xl dark:border-white/10 dark:bg-[#240859]">
+          <div class="flex items-center justify-between border-b border-[#240859]/10 pb-2.5 dark:border-white/10">
+            <span class="font-display text-sm font-bold text-[#1D0A45] dark:text-white">Notifications</span>
+            <span class="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-bold text-[#10B981]">Live</span>
+          </div>
+          <p class="py-5 text-center text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/70">
+            Employment approval and USD conversion alerts will appear here.
+          </p>
+        </div>
+      </div>
+
+      <!-- User Avatar Dropdown -->
+      <div class="relative">
+        <button
+          id="avatarBtn"
+          type="button"
+          aria-label="User menu"
+          aria-expanded="false"
+          class="flex items-center gap-2 rounded-full border border-[#240859]/12 bg-white p-1 pr-3 shadow-sm dark:border-white/10 dark:bg-[#240859]"
+        >
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#240859] font-display text-xs font-extrabold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">
+            VX
+          </span>
+          <span class="hidden text-xs font-bold text-[#1D0A45] dark:text-white sm:inline">Account</span>
+        </button>
+        <div id="avatarDropdown" class="absolute right-0 mt-2 hidden w-48 rounded-2xl border border-[#240859]/12 bg-white p-2 shadow-2xl dark:border-white/10 dark:bg-[#240859]">
+          <a href="/dashboard/profile.html" class="block rounded-xl px-3.5 py-2 text-xs font-semibold text-[#1D0A45] hover:bg-[#240859]/5 dark:text-white dark:hover:bg-white/10">Settings</a>
+          <a href="payouts.html" class="block rounded-xl px-3.5 py-2 text-xs font-semibold text-[#1D0A45] hover:bg-[#240859]/5 dark:text-white dark:hover:bg-white/10">Payouts</a>
+          <div class="my-1 border-t border-[#240859]/10 dark:border-white/10"></div>
+          <a href="../auth/login.html" class="block rounded-xl px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-500/10 dark:text-rose-400">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===========================
+       3. MAIN WORKSPACE CONTENT
+       =========================== -->
+  <main class="px-4 pt-24 pb-28 sm:px-6 lg:ml-64 lg:px-8 lg:pt-28 lg:pb-10">
+    <div class="mx-auto max-w-2xl space-y-6">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#1D0A45] dark:text-white sm:text-4xl">
+            Employee Dollar Wallet
+          </h1>
+          <p class="mt-1.5 text-sm text-[#3A2A66]/85 dark:text-[#EAE4FA]/75 sm:text-base">
+            Your verified Naira onboarding payment has been converted to USD.
+          </p>
+        </div>
+
+        <!-- Subtle Dynamic Status Pill -->
+        <div
+          id="walletStatusPill"
+          role="status"
+          aria-live="polite"
+          class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[#10B981]/30 bg-white px-4 py-2 text-xs font-bold text-[#1D0A45] shadow-sm dark:border-[#10B981]/30 dark:bg-[#240859] dark:text-white"
+        >
+          <span id="walletStatusDot" class="status-dot-pulse h-2 w-2 rounded-full bg-[#10B981]"></span>
+          <span id="walletStatusPillText">USD Wallet Ready</span>
+        </div>
+      </section>
+
+      <!-- Main Dollar Wallet Card -->
+      <section
+        class="overflow-hidden rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] shadow-sm transition-colors duration-300 dark:border-white/10 dark:bg-[#240859]"
+        aria-label="Converted Dollar Balance Details"
+      >
+        <!-- Top Balance Zone -->
+        <div class="bg-gradient-to-br from-[#240859] to-[#3B1285] p-6 text-white sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#EAE4FA]/80">
+              Converted Dollar Balance
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/20 px-3 py-1 text-[11px] font-bold text-[#6EE7B7] border border-[#10B981]/30">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+              <span>Converted from NGN</span>
+            </span>
+          </div>
+
+          <p
+            id="dollarWalletBalance"
+            data-balance="employee-fee-usd"
+            class="mt-3 font-display text-4xl font-extrabold tracking-tight tabular-nums text-[#F7C927] sm:text-5xl"
+          >
+            $0.00
+          </p>
+        </div>
+
+        <!-- Card Body -->
+        <div class="p-6 space-y-6 sm:p-8">
+
+          <!-- Conversion Summary Strip (3-Cell Row with Hairline Dividers) -->
+          <div class="grid grid-cols-1 divide-y divide-[#240859]/12 overflow-hidden rounded-2xl border border-[#240859]/12 bg-white dark:divide-white/10 dark:border-white/10 dark:bg-[#1B0544] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div class="p-4">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#3A2A66]/70 dark:text-[#EAE4FA]/65">
+                Naira Paid
+              </span>
+              <span
+                id="walletNairaPaid"
+                class="mt-1 block font-display text-lg font-extrabold tabular-nums text-[#1D0A45] dark:text-white"
+              >
+                &#8358;0.00
+              </span>
+            </div>
+
+            <div class="p-4">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#3A2A66]/70 dark:text-[#EAE4FA]/65">
+                Applied Rate
+              </span>
+              <span
+                id="walletExchangeRate"
+                class="mt-1 block font-display text-lg font-extrabold tabular-nums text-[#1D0A45] dark:text-[#F7C927]"
+              >
+                &mdash;
+              </span>
+            </div>
+
+            <div class="p-4">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#3A2A66]/70 dark:text-[#EAE4FA]/65">
+                Conversion Status
+              </span>
+              <span
+                id="walletConversionStatus"
+                class="mt-1 block font-display text-sm font-extrabold text-[#3A2A66] dark:text-[#EAE4FA]"
+              >
+                Awaiting sync
+              </span>
+            </div>
+          </div>
+
+          <!-- Clear Conversion Explainer Callout Box -->
+          <div class="rounded-2xl border border-[#9E7CF4]/30 bg-[#9E7CF4]/10 p-4 dark:border-[#9E7CF4]/25 dark:bg-[#9E7CF4]/10">
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#240859] text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+              </span>
+              <p class="text-xs leading-relaxed text-[#1D0A45]/90 dark:text-[#EAE4FA]/90 sm:text-sm">
+                Your Naira payment is converted to Dollar at the company rate and credited directly to your VexaGigs Dollar Wallet. Submit this balance below to finalize your employment and unlock full workspace access.
+              </p>
+            </div>
+          </div>
+
+          <!-- Primary Action Button -->
+          <button
+            id="submitEmploymentBtn"
+            type="button"
+            class="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#240859] py-4 text-sm font-extrabold text-[#F7C927] shadow-lg transition-transform hover:-translate-y-0.5 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#F7C927] dark:text-[#1D0A45]"
+          >
+            <span id="submitEmploymentBtnText">Submit to get employed at VexaGigs</span>
+          </button>
+
+          <!-- Secondary Utility Link -->
+          <div class="text-center">
+            <a
+              href="Employeefee.html"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-[#3A2A66] transition-colors hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:text-[#F7C927]"
+            >
+              <span>&larr; Back to Onboarding Fee</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===========================
+       4. MOBILE FLOATING BOTTOM PILL NAV (< lg)
+       =========================== -->
+  <nav
+    aria-label="Mobile quick navigation"
+    class="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[#240859]/12 bg-white/92 p-1.5 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#240859]/94 lg:hidden"
+  >
+    <a href="index.html" aria-label="Home" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </a>
+    <a href="Employeefee.html" aria-label="Onboarding Fee" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </a>
+    <a href="Employeefeewallet.html" aria-current="page" class="flex items-center gap-1.5 rounded-full bg-[#240859] px-4 py-2 text-xs font-bold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/><path d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/></svg>
+      <span>Wallet</span>
+    </a>
+    <a href="payouts.html" aria-label="Payouts" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+    </a>
+    <a href="settings.html" aria-label="Settings" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+    </a>
+  </nav>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-20 right-4 z-[120] flex flex-col gap-2 lg:bottom-6 lg:right-6" aria-live="polite"></div>
+
+
+  <!-- js -->
+  <script src="js/employeefeewallet.js"></script>
+</body>
+</html>

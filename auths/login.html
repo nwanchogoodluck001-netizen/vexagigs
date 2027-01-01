@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — VexaGigs US Branch Talent Portal</title>
+  <meta name="description" content="Sign in to your VexaGigs workspace. US-headquartered global talent and digital commerce platform welcoming African professionals." />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vexa: {
+              deep: '#240859',
+              ink: '#1D0A45',
+              muted: '#3A2A66',
+              cream: '#FBF0B8',
+              creamSoft: '#FFF9DC',
+              gold: '#F7C927',
+              lavender: '#9E7CF4',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --vexa-deep: #240859;
+      --vexa-ink: #1D0A45;
+      --vexa-muted: #3A2A66;
+      --vexa-cream: #FBF0B8;
+      --vexa-cream-soft: #FFF9DC;
+      --vexa-gold: #F7C927;
+      --vexa-border: rgba(36, 8, 89, 0.14);
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--vexa-cream);
+      color: var(--vexa-ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Subtle grain overlay for editorial glass warmth */
+    .grain-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Accessible Checkbox */
+    .vexa-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.05rem;
+      height: 1.05rem;
+      border-radius: 0.35rem;
+      border: 1.5px solid rgba(36, 8, 89, 0.32);
+      background-color: #FFFFFF;
+      display: inline-grid;
+      place-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .vexa-checkbox::before {
+      content: "";
+      width: 0.58rem;
+      height: 0.58rem;
+      transform: scale(0);
+      transition: transform 0.14s ease-in-out;
+      box-shadow: inset 1em 1em #F7C927;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    .vexa-checkbox:checked {
+      background-color: #240859;
+      border-color: #240859;
+    }
+    .vexa-checkbox:checked::before {
+      transform: scale(1);
+    }
+    .vexa-checkbox:focus-visible {
+      outline: 2px solid #F7C927;
+      outline-offset: 2px;
+    }
+
+    /* Loader Animations */
+    @keyframes hexSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.86); opacity: 0.72; }
+      70% { transform: scale(1.24); opacity: 0; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+    .hex-spinner { animation: hexSpin 7s linear infinite; }
+    .pulse-ring { animation: pulseRing 2s ease-out infinite; }
+    .progress-glow { box-shadow: 0 0 14px rgba(247, 201, 39, 0.55); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hex-spinner, .pulse-ring { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col selection:bg-[#240859] selection:text-[#F7C927]">
+
+  <!-- FULL-VIEWPORT AMBIENT CORPORATE OFFICE VIDEO BACKGROUND -->
+  <div class="fixed inset-0 -z-20 overflow-hidden bg-[#FBF0B8]" aria-hidden="true">
+    <video
+      autoplay
+      loop
+      muted
+      playsinline
+      preload="auto"
+      poster="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80"
+      class="h-full w-full object-cover scale-[1.02]"
+    >
+      <source src="https://videos.pexels.com/video-files/3129957/3129957-hd_1280_720_25fps.mp4" type="video/mp4" />
+      <source src="https://videos.pexels.com/video-files/3255275/3255275-hd_1280_720_25fps.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- Warm Cream Frosted Glass Overlay + Subtle Noise Grain -->
+  <div class="fixed inset-0 -z-10 bg-[#FBF0B8]/82 backdrop-blur-[6px]" aria-hidden="true"></div>
+  <div class="fixed inset-0 -z-10 grain-overlay pointer-events-none" aria-hidden="true"></div>
+
+  <!-- FLOATING PILL-ROUNDED NAVBAR (DEEP ROYAL PURPLE #240859) -->
+  <header class="relative z-30 w-full px-4 pt-5 sm:px-8">
+    <nav aria-label="Primary navigation" class="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-white/15 bg-[#240859]/95 px-4 py-2.5 text-white shadow-2xl shadow-[#1D0A45]/25 backdrop-blur-md sm:px-6">
+      <!-- Brand Mark -->
+      <a href="../index.html" class="flex items-center gap-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C927]">
+        <svg class="h-8 w-8 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#F7C927" fill-opacity="0.88"/>
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#F7C927" fill-opacity="0.88"/>
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#F7C927" fill-opacity="0.88"/>
+        </svg>
+        <div class="leading-tight">
+          <span class="block font-display text-base font-extrabold tracking-tight text-white sm:text-lg">VexaGigs</span>
+          <span class="hidden text-[10px] font-medium text-[#FBF0B8]/85 sm:block">where skills are being valued...</span>
+        </div>
+      </a>
+
+      <!-- Center Badge (Desktop) -->
+      <span class="hidden items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-semibold text-[#FBF0B8] md:inline-flex">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#F7C927]"></span>
+        US Branch &bull; Talent Portal
+      </span>
+
+      <!-- Right Action CTA -->
+      <a href="apply.html" class="shrink-0 rounded-full bg-[#F7C927] px-4 py-2 text-xs font-extrabold text-[#1D0A45] shadow-md shadow-[#F7C927]/20 transition-all hover:-translate-y-0.5 hover:bg-[#ffda52] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-5 sm:text-sm">
+        Apply for Talent
+      </a>
+    </nav>
+  </header>
+
+  <!-- CENTERED SPLIT GLASS WORKSTATION CARD -->
+  <main class="relative z-20 flex flex-1 items-center justify-center px-4 py-10 sm:px-6 lg:py-14">
+    <div
+      data-aos="zoom-in"
+      data-aos-duration="600"
+      class="mx-auto grid w-full max-w-5xl grid-cols-1 overflow-hidden rounded-3xl border border-[#240859]/14 shadow-2xl shadow-[#240859]/15 lg:grid-cols-12"
+    >
+
+      <!-- LEFT CONTEXT PANEL (Soft Cream Tint Glass) -->
+      <aside class="flex flex-col justify-between border-b border-[#240859]/12 bg-[#FFF9DC]/75 p-7 backdrop-blur-md sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#240859]/15 bg-white/80 px-3.5 py-1.5 text-xs font-bold text-[#240859] shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-[#F7C927]"></span>
+            US Branch &bull; Talent Workspace
+          </span>
+
+          <h1 class="mt-5 font-display text-3xl font-extrabold leading-[1.12] text-[#1D0A45] sm:text-4xl">
+            Welcome back to VexaGigs
+          </h1>
+
+          <p class="mt-3 text-sm leading-relaxed text-[#3A2A66]">
+            Access your unified US branch workspace built for African and global professionals ready to execute, deliver, and earn with clarity.
+          </p>
+
+          <!-- 3 Crisp Minimal Status Rows (No Fake Balances or Hardcoded User Stats) -->
+          <ul class="mt-8 space-y-4">
+            <li class="flex items-start gap-3.5 rounded-2xl border border-[#240859]/10 bg-white/70 p-3.5">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#240859] text-[#F7C927]">
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-display text-sm font-bold text-[#1D0A45]">Encrypted Session</p>
+                <p class="text-xs text-[#3A2A66]">US Branch Gateway</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-3.5 rounded-2xl border border-[#240859]/10 bg-white/70 p-3.5">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#240859] text-[#F7C927]">
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/>
+                  <rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-display text-sm font-bold text-[#1D0A45]">All 6 Earning Tracks</p>
+                <p class="text-xs text-[#3A2A66]">Ready in one workspace</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-3.5 rounded-2xl border border-[#240859]/10 bg-white/70 p-3.5">
+              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#240859] text-[#F7C927]">
+                <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-display text-sm font-bold text-[#1D0A45]">Unified Portal</p>
+                <p class="text-xs text-[#3A2A66]">Freelance, Dropshipping &amp; Script Writing</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <p class="mt-8 flex items-center gap-2 text-xs font-medium text-[#3A2A66]">
+          <svg class="h-3.5 w-3.5 text-[#240859]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Protected by VexaGigs Security Standards
+        </p>
+      </aside>
+
+      <!-- RIGHT ACTIVE LOGIN PANEL (Elevated bg-white/95) -->
+      <section class="flex flex-col justify-center bg-white/95 p-7 backdrop-blur-md sm:p-10 lg:col-span-7 lg:p-12">
+        <div data-aos="fade-up" data-aos-delay="80">
+          <h2 class="font-display text-2xl font-extrabold text-[#1D0A45] sm:text-3xl">
+            Sign in to your workspace
+          </h2>
+          <p class="mt-1.5 text-sm text-[#3A2A66]">
+            Enter your registered email and password to continue.
+          </p>
+
+          <!-- Hidden-by-default Inline Error Alert Banner (ready for backend auth messages) -->
+          <div
+            id="authErrorBanner"
+            role="alert"
+            class="mt-5 hidden items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-700"
+          >
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="authErrorText">Invalid email or password. Please try again.</span>
+          </div>
+
+          <!-- Login Form: Connect backend API / Firebase auth in js/auth.js -->
+          <form id="loginForm" novalidate class="mt-7 space-y-5">
+            <!-- Working Email -->
+            <div>
+              <label for="loginEmail" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#1D0A45]">
+                Working Email
+              </label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#240859]/55">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </span>
+                <input
+                  id="loginEmail"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@domain.com"
+                  class="w-full rounded-xl border border-[#240859]/16 bg-[#FFF9DC]/40 py-3.5 pl-12 pr-11 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none transition-all focus:border-[#240859] focus:bg-white focus:ring-2 focus:ring-[#F7C927]/45"
+                />
+                <span id="emailValidIcon" class="pointer-events-none hidden absolute inset-y-0 right-0 flex items-center pr-4 text-emerald-600" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </div>
+              <p id="emailError" class="mt-1.5 hidden text-xs font-medium text-rose-600"></p>
+            </div>
+
+            <!-- Account Password -->
+            <div>
+              <label for="loginPassword" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#1D0A45]">
+                Account Password
+              </label>
+              <div class="relative">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#240859]/55">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <input
+                  id="loginPassword"
+                  name="password"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  class="w-full rounded-xl border border-[#240859]/16 bg-[#FFF9DC]/40 py-3.5 pl-12 pr-12 text-sm text-[#1D0A45] placeholder:text-[#3A2A66]/45 outline-none transition-all focus:border-[#240859] focus:bg-white focus:ring-2 focus:ring-[#F7C927]/45"
+                />
+                <button
+                  type="button"
+                  id="togglePassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                  class="absolute inset-y-0 right-0 flex items-center pr-4 text-[#3A2A66]/70 transition-colors hover:text-[#240859] focus:outline-none focus-visible:text-[#240859]"
+                >
+                  <svg id="eyeIcon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <p id="passwordError" class="mt-1.5 hidden text-xs font-medium text-rose-600"></p>
+            </div>
+
+            <!-- Utility Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <label for="rememberDevice" class="inline-flex cursor-pointer items-center gap-2.5 text-xs font-medium text-[#3A2A66] select-none">
+                <input id="rememberDevice" name="remember" type="checkbox" class="vexa-checkbox" />
+                Remember this device
+              </label>
+              <a href="forgot-password.html" class="text-xs font-bold text-[#240859] underline decoration-[#F7C927] decoration-2 underline-offset-2 transition-colors hover:text-[#1D0A45]">
+                Forgot password?
+              </a>
+            </div>
+
+            <!-- Primary Submit Button -->
+            <button
+              type="submit"
+              id="loginSubmitBtn"
+              class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#240859] py-3.5 text-sm font-bold text-white shadow-lg shadow-[#240859]/20 transition-all hover:-translate-y-0.5 hover:bg-[#2E0C6E] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C927] focus-visible:ring-offset-2"
+            >
+              <span>Log In to Dashboard</span>
+              <span class="text-[#F7C927]">&rarr;</span>
+            </button>
+          </form>
+
+          <!-- Divider + Apply Link -->
+          <div class="my-6 flex items-center gap-3" aria-hidden="true">
+            <span class="h-px flex-1 bg-[#240859]/12"></span>
+            <span class="text-[11px] font-semibold uppercase tracking-widest text-[#3A2A66]/65">New to VexaGigs?</span>
+            <span class="h-px flex-1 bg-[#240859]/12"></span>
+          </div>
+
+          <p class="text-center text-sm text-[#3A2A66]">
+            Don't have a talent account yet?
+            <a href="apply.html" class="font-bold text-[#240859] underline decoration-[#F7C927] decoration-2 underline-offset-2 hover:text-[#1D0A45]">
+              Apply for Talent
+            </a>
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- POST-SUBMIT AUTHENTICATION LOADER OVERLAY -->
+  <div
+    id="authOverlay"
+    class="fixed inset-0 z-[9999] hidden flex-col items-center justify-center bg-[#FBF0B8]/88 px-6 text-center backdrop-blur-md"
+    role="status"
+    aria-live="assertive"
+  >
+    <!-- Progress State -->
+    <div id="authLoaderState" class="mx-auto flex w-full max-w-md flex-col items-center">
+      <div class="relative flex h-24 w-24 items-center justify-center">
+        <span class="pulse-ring absolute inset-0 rounded-full border-2 border-[#240859]/30"></span>
+        <svg class="hex-spinner h-16 w-16" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#240859"/>
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#F7C927"/>
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#240859"/>
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#F7C927"/>
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#240859"/>
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#F7C927"/>
+        </svg>
+      </div>
+      <h2 id="authStatusText" class="mt-7 font-display text-2xl font-extrabold text-[#1D0A45]">
+        Verifying your credentials...
+      </h2>
+      <p id="authStatusSub" class="mt-1.5 text-sm text-[#3A2A66]">Please wait a moment</p>
+      <div class="mt-6 h-2 w-full overflow-hidden rounded-full bg-[#240859]/12">
+        <div id="authProgressBar" class="progress-glow h-full w-0 rounded-full bg-[#F7C927] transition-all duration-150 ease-out"></div>
+      </div>
+      <p id="authProgressPct" class="mt-2.5 text-xs font-bold text-[#240859] tabular-nums">0%</p>
+    </div>
+
+    <!-- Success State -->
+    <div id="authSuccessState" class="hidden mx-auto w-full max-w-md rounded-3xl border border-[#240859]/14 bg-[#FFF9DC] p-8 text-center shadow-2xl shadow-[#240859]/15">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#240859] text-[#F7C927]">
+        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h2 class="mt-5 font-display text-2xl font-extrabold text-[#1D0A45]">Authentication Verified</h2>
+      <p class="mt-2 text-sm text-[#3A2A66]">Your VexaGigs US Branch session is ready.</p>
+      <div class="mt-6 flex flex-col gap-3">
+        <a href="../dashboard/index.html" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#240859] py-3.5 text-sm font-bold text-white transition-all hover:bg-[#2E0C6E]">
+          <span>Go to Dashboard</span>
+          <span class="text-[#F7C927]">&rarr;</span>
+        </a>
+        <button type="button" id="backToLoginBtn" class="w-full rounded-xl border border-[#240859]/20 bg-white py-3 text-sm font-semibold text-[#1D0A45] transition-colors hover:bg-[#FBF0B8]/50">
+          Back to Login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AOS Library -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script src="/auths/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VexaGigs — US-Headquartered Global Talent &amp; Digital Commerce Platform</title>
+  <meta name="description"
+    content="Welcome to VexaGigs — a US-headquartered platform now open to talent across Africa, operating out of our new US branch." />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vexa: {
+              cream: '#FBF0B8',
+              creamSoft: '#FFF9DC',
+              deep: '#240859',
+              elevated: '#2E0C6E',
+              dark: '#1B0544',
+              gold: '#F7C927',
+              inkDark: '#1D0A45',
+              inkMuted: '#3A2A66',
+              inkLight: '#EAE4FA',
+              lavender: '#9E7CF4',
+            }
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --vexa-cream: #FBF0B8;
+      --vexa-cream-soft: #FFF9DC;
+      --vexa-deep: #240859;
+      --vexa-gold: #F7C927;
+      --vexa-ink: #1D0A45;
+      --vexa-muted: #3A2A66;
+    }
+
+    body {
+      background-color: var(--vexa-cream);
+      color: var(--vexa-ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle Cream Architectural Grid */
+    .cream-grid-bg {
+      background-color: #FBF0B8;
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(247, 201, 39, 0.30) 0%, transparent 42%),
+        radial-gradient(circle at 12% 82%, rgba(36, 8, 89, 0.06) 0%, transparent 48%),
+        linear-gradient(to right, rgba(36, 8, 89, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36, 8, 89, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    /* Preloader & Registration Overlay Animations */
+    #intro-preloader {
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.6s ease;
+    }
+
+    #intro-preloader.is-hidden {
+      opacity: 0;
+      transform: translateY(-20px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes hexSpin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.88);
+        opacity: 0.7;
+      }
+
+      70% {
+        transform: scale(1.22);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1.22);
+        opacity: 0;
+      }
+    }
+
+    .hex-spinner {
+      animation: hexSpin 6s linear infinite;
+    }
+
+    .pulse-ring {
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    /* Dual-Track Kinetic Floating Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .marquee-forward {
+      animation: marqueeLeft 34s linear infinite;
+    }
+
+    .marquee-reverse {
+      animation: marqueeRight 38s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-forward,
+    .marquee-band:hover .marquee-reverse {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeLeft {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes marqueeRight {
+      0% {
+        transform: translate3d(-50%, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Interactive Track Cards & Stepper */
+    .track-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .track-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .track-card.is-active {
+      background-color: #240859;
+      border-color: #240859;
+      box-shadow: 0 20px 44px -20px rgba(29, 10, 69, 0.45);
+    }
+
+    .stepper-btn.is-active {
+      background-color: #240859;
+      color: #F7C927;
+      border-color: #240859;
+    }
+
+    /* Slideshow Auto-play Progress Bar */
+    .autoplay-bar {
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    .panel-fade {
+      animation: panelFade 0.35s ease forwards;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .hex-spinner,
+      .pulse-ring,
+      .marquee-forward,
+      .marquee-reverse {
+        animation: none !important;
+      }
+
+      html {
+        scroll-behavior: auto !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F2E49E;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #240859;
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3A2A66;
+    }
+  </style>
+</head>
+
+<body class="antialiased bg-[#FBF0B8] text-[#1D0A45] selection:bg-[#240859] selection:text-[#F7C927]">
+
+  <!-- 1. INITIAL FULL-SCREEN PRELOADER (Shows Before Landing Page Loads) -->
+  <div id="intro-preloader"
+    class="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-[#240859] px-6 text-center"
+    role="status" aria-live="polite" aria-label="Loading VexaGigs">
+    <div class="mx-auto flex w-full max-w-md flex-col items-center">
+      <div class="relative flex h-24 w-24 items-center justify-center">
+        <span class="pulse-ring absolute inset-0 rounded-full border-2 border-[#F7C927]/60"></span>
+        <svg class="hex-spinner h-16 w-16" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927" />
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#F7C927" fill-opacity="0.88" />
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927" />
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#F7C927" fill-opacity="0.88" />
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927" />
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#F7C927" fill-opacity="0.88" />
+        </svg>
+      </div>
+      <h2 class="mt-7 font-display text-3xl font-extrabold tracking-tight text-white">
+        Welcome to a <span class="text-[#F7C927]">US Company</span>
+      </h2>
+      <p class="mt-2 text-sm font-medium text-[#FBF0B8]/90 sm:text-base">
+        VexaGigs &mdash; Connecting Global Opportunity with African Talent.
+      </p>
+      <div class="mt-7 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+        <div id="preloader-bar" class="h-full w-0 rounded-full bg-[#F7C927] transition-all duration-150 ease-out"></div>
+      </div>
+      <p id="preloader-pct" class="mt-2.5 text-xs font-bold tracking-widest text-[#9E7CF4] tabular-nums">0%</p>
+    </div>
+  </div>
+
+  <!-- 2. RAZOR-THIN TOP SCROLL PROGRESS BAR -->
+  <div id="scroll-progress" class="fixed top-0 left-0 z-[100] h-[3px] w-0 bg-[#F7C927] transition-[width] duration-75"
+    aria-hidden="true"></div>
+
+  <!-- 3. FLOATING PILL-ROUNDED NAVBAR (Retained Deep Royal Purple #240859) -->
+  <header class="sticky top-4 z-50 px-4 sm:px-6">
+    <nav aria-label="Primary navigation"
+      class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/15 bg-[#240859]/95 px-4 py-2.5 text-white shadow-2xl shadow-[#1D0A45]/25 backdrop-blur-md sm:px-6">
+      <!-- Brand Mark -->
+      <a href="#platform"
+        class="flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C927] rounded-full">
+        <svg class="h-8 w-8" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927" />
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#F7C927" fill-opacity="0.88" />
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927" />
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#F7C927" fill-opacity="0.88" />
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927" />
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#F7C927" fill-opacity="0.88" />
+        </svg>
+        <div class="leading-none">
+          <span class="block font-display text-lg font-extrabold tracking-tight text-white">VexaGigs</span>
+          <span class="hidden text-[10px] font-medium text-[#FBF0B8]/80 sm:block">where skills are being
+            valued...</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden items-center gap-7 lg:flex">
+        <a href="#platform"
+          class="text-sm font-medium text-white/85 transition-colors hover:text-[#F7C927]">Platform</a>
+        <a href="#opportunities"
+          class="text-sm font-medium text-white/85 transition-colors hover:text-[#F7C927]">Opportunities</a>
+        <a href="#expansion" class="text-sm font-medium text-white/85 transition-colors hover:text-[#F7C927]">Global
+          Expansion</a>
+        <a href="#mission" class="text-sm font-medium text-white/85 transition-colors hover:text-[#F7C927]">Mission</a>
+        <a href="#faq" class="text-sm font-medium text-white/85 transition-colors hover:text-[#F7C927]">FAQ</a>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-3">
+        
+        <a href="/auths/apply.html"
+          class="hidden text-sm font-semibold text-white/90 transition-colors hover:text-[#F7C927] md:inline-block">Login Portal</a>
+
+
+
+        <a href="/auths/apply.html">
+          <button type="button" 
+            class="rounded-full bg-[#F7C927] px-5 py-2.5 text-xs font-extrabold text-[#1D0A45] shadow-md shadow-[#F7C927]/20 transition-all hover:bg-[#ffda52] hover:-translate-y-0.5 sm:text-sm">
+            Apply for Talent
+          </button>
+        </a>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white lg:hidden">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer"
+      class="mx-auto mt-2 hidden max-w-6xl rounded-3xl border border-white/15 bg-[#240859] p-5 text-white shadow-2xl lg:hidden">
+      <div class="flex flex-col gap-3">
+        <a href="#platform"
+          class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-white/10">Platform</a>
+        <a href="#opportunities"
+          class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-white/10">Opportunities</a>
+        <a href="#expansion" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-white/10">Global
+          Expansion</a>
+        <a href="#mission" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-white/10">Mission</a>
+        <a href="#faq" class="mobile-link rounded-xl px-4 py-2.5 text-sm font-medium hover:bg-white/10">FAQ</a>
+        <a href="/auths/apply.html">
+          <button type="button" data-open-apply
+            class="mt-2 w-full rounded-full bg-[#F7C927] py-3 text-sm font-extrabold text-[#1D0A45]">
+            Apply for Talent &rarr;
+          </button>
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 4. HERO SECTION (Warm Cream #FBF0B8 + Real Humans Inside Corporate Office Video) -->
+    <section id="platform" class="relative cream-grid-bg overflow-hidden pt-14 pb-16 lg:pt-20 lg:pb-24">
+      <svg class="pointer-events-none absolute -left-24 top-12 h-72 w-72 text-[#240859]/10" viewBox="0 0 200 200"
+        fill="none" aria-hidden="true">
+        <polygon points="100,10 178,55 178,145 100,190 22,145 22,55" stroke="currentColor" stroke-width="1.5" />
+        <polygon points="100,32 158,66 158,134 100,168 42,134 42,66" stroke="currentColor" stroke-width="1" />
+      </svg>
+
+      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-6" data-aos="fade-right" data-aos-duration="750">
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-[#240859]/15 bg-white/80 px-4 py-1.5 text-xs font-bold text-[#240859] shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-[#F7C927]"></span>
+            New US Branch &bull; Now Open to African Talent
+          </div>
+
+          <p class="mt-5 text-sm font-semibold text-[#3A2A66] sm:text-base">
+            Welcome to VexaGigs &mdash; a US company now welcoming African talent from our new US branch.
+          </p>
+
+          <h1
+            class="mt-3 font-display text-4xl font-extrabold leading-[1.06] text-[#1D0A45] sm:text-5xl lg:text-[3.5rem]">
+            One Platform.<br />
+            <span class="text-[#240859] underline decoration-[#F7C927] decoration-[6px] underline-offset-4">Global
+              Opportunities.</span><br />
+            Real Execution.
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-[#3A2A66] sm:text-lg">
+            VexaGigs connects skilled individuals across Africa and the US with verified digital gigs, dropshipping
+            commerce, script writing, social media monetization, app testing, and market trading &mdash; under one
+            unified corporate standard.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="/auths/apply.html">
+                <button type="button" 
+              class="inline-flex items-center gap-2.5 rounded-full bg-[#240859] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#240859]/20 transition-all hover:bg-[#2E0C6E] hover:-translate-y-0.5">
+              <span>Apply for Talent</span>
+              <svg class="h-4 w-4 text-[#F7C927]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button> 
+            </a>
+          
+            <a href="#opportunities"
+              class="inline-flex items-center gap-2 rounded-full border border-[#240859]/20 bg-white/80 px-7 py-3.5 text-sm font-semibold text-[#1D0A45] transition-all hover:border-[#240859] hover:bg-white">
+              Explore Opportunities
+            </a>
+          </div>
+
+          <!-- Quiet US-Enterprise Trust Points -->
+          <div class="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-[#240859]/12 pt-6">
+            <div>
+              <p class="font-display text-sm font-extrabold text-[#1D0A45]">Global Payouts</p>
+              <p class="mt-0.5 text-xs text-[#3A2A66]">Cross-border ready</p>
+            </div>
+            <div>
+              <p class="font-display text-sm font-extrabold text-[#240859]">US Branch Ops</p>
+              <p class="mt-0.5 text-xs text-[#3A2A66]">Enterprise standard</p>
+            </div>
+            <div>
+              <p class="font-display text-sm font-extrabold text-[#1D0A45]">Verified Flows</p>
+              <p class="mt-0.5 text-xs text-[#3A2A66]">6 earning tracks</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Autoplay Looping Video of Real Humans Collaborating in a Modern Office -->
+        <div class="lg:col-span-6" data-aos="fade-left" data-aos-delay="120" data-aos-duration="750">
+
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[16/10] bg-[#1B0544]">
+            <video autoplay loop muted playsinline preload="auto"
+              poster="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+              class="w-full h-full object-cover">
+              <!-- Corporate office team working together at desks (HD 720p) -->
+              <source src="/videos/office.mp4" type="video/mp4" />
+              <!-- Backup: colleagues collaborating inside a modern company office -->
+              <source src="/videos/office.mp4" type="video/mp4" />
+            </video>
+
+            <div
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1B0544]/65 via-transparent to-transparent">
+            </div>
+
+            <div
+              class="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#240859]/85 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium text-white border border-white/10">
+              <span class="h-2 w-2 rounded-full bg-[#F7C927]"></span>
+              US Branch • Modern Global Workplace
+            </div>
+          </div>
+
+
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- 5. POST-HERO DUAL-TRACK KINETIC FLOATING TEXT BAND -->
+    <section aria-label="Platform highlights ticker"
+      class="marquee-band relative overflow-hidden border-y border-[#240859]/12 bg-[#FFF9DC] py-5" data-aos="fade-up"
+      data-aos-duration="600">
+      <div
+        class="marquee-track marquee-forward mb-2.5 flex items-center gap-8 text-xs font-extrabold uppercase tracking-[0.22em] text-[#240859] sm:text-sm">
+        <span>US-HEADQUARTERED PLATFORM</span><span class="text-[#F7C927]">&diams;</span>
+        <span>OPEN TO AFRICAN TALENT</span><span class="text-[#F7C927]">&diams;</span>
+        <span>NEW US BRANCH OPERATIONS</span><span class="text-[#F7C927]">&diams;</span>
+        <span>VERIFIED DIGITAL GIGS</span><span class="text-[#F7C927]">&diams;</span>
+        <span>SCRIPT WRITING &amp; MEDIA</span><span class="text-[#F7C927]">&diams;</span>
+        <span>GLOBAL DROPSHIPPING</span><span class="text-[#F7C927]">&diams;</span>
+        <span>US-HEADQUARTERED PLATFORM</span><span class="text-[#F7C927]">&diams;</span>
+        <span>OPEN TO AFRICAN TALENT</span><span class="text-[#F7C927]">&diams;</span>
+        <span>NEW US BRANCH OPERATIONS</span><span class="text-[#F7C927]">&diams;</span>
+        <span>VERIFIED DIGITAL GIGS</span><span class="text-[#F7C927]">&diams;</span>
+        <span>SCRIPT WRITING &amp; MEDIA</span><span class="text-[#F7C927]">&diams;</span>
+        <span>GLOBAL DROPSHIPPING</span><span class="text-[#F7C927]">&diams;</span>
+      </div>
+      <div
+        class="marquee-track marquee-reverse flex items-center gap-8 text-xs font-bold uppercase tracking-[0.22em] text-[#3A2A66]/80 sm:text-sm">
+        <span>VEXA FREELANCE</span><span class="text-[#240859]/40">&bull;</span>
+        <span>VEXA DROPSHIPPING</span><span class="text-[#240859]/40">&bull;</span>
+        <span>VEXA SCRIPT WRITING</span><span class="text-[#240859]/40">&bull;</span>
+        <span>VEXA ADVERTS STREAM</span><span class="text-[#240859]/40">&bull;</span>
+        <span>APP/WEB TEST HUB</span><span class="text-[#240859]/40">&bull;</span>
+        <span>STOCK/FOREX TRADING</span><span class="text-[#240859]/40">&bull;</span>
+        <span>VEXA FREELANCE</span><span class="text-[#240859]/40">&bull;</span>
+        <span>VEXA DROPSHIPPING</span><span class="text-[#240859]/40">&bull;</span>
+        <span>VEXA SCRIPT WRITING</span><span class="text-[#240859]/40">&bull;</span>
+        <span>VEXA ADVERTS STREAM</span><span class="text-[#240859]/40">&bull;</span>
+        <span>APP/WEB TEST HUB</span><span class="text-[#240859]/40">&bull;</span>
+        <span>STOCK/FOREX TRADING</span><span class="text-[#240859]/40">&bull;</span>
+      </div>
+    </section>
+
+    <!-- 6. PLATFORM OVERVIEW & MEDIA SHOWCASE (US Enterprise Bento Grid) -->
+    <section id="expansion" class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+      <div class="max-w-3xl" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#3A2A66]">Global Expansion</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold text-[#1D0A45] sm:text-4xl">
+          Built to US Enterprise Standards. Accessible Across Africa.
+        </h2>
+        <p class="mt-3 text-base text-[#3A2A66]">
+          Our new US branch pairs structured onboarding, clear task verification, and global commerce rails so skilled
+          professionals everywhere can compete and earn transparently.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <article
+          class="group overflow-hidden rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] shadow-sm transition-all hover:border-[#240859]/30 hover:shadow-xl hover:shadow-[#240859]/10"
+          data-aos="fade-up" data-aos-delay="60">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#1B0544]">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80"
+              alt="Modern US corporate office architecture"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/900x560/1B0544/F7C927?text=US+Branch+Operations';" />
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#240859]">Headquarters</span>
+            <h3 class="mt-1.5 font-display text-xl font-bold text-[#1D0A45]">US Branch Operations</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#3A2A66]">
+              Structured workflows, verified client briefs, and standardized payout schedules managed from our newly
+              launched US branch.
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="group overflow-hidden rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] shadow-sm transition-all hover:border-[#240859]/30 hover:shadow-xl hover:shadow-[#240859]/10"
+          data-aos="fade-up" data-aos-delay="140">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#1B0544]">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"
+              alt="African digital professional working on a laptop"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/900x560/1B0544/FBF0B8?text=African+Talent+Onboarding';" />
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#240859]">Borderless Access</span>
+            <h3 class="mt-1.5 font-display text-xl font-bold text-[#1D0A45]">African Talent Onboarding</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#3A2A66]">
+              Direct application pathway for skilled professionals across Nigeria, Ghana, Kenya, South Africa, and
+              beyond.
+            </p>
+          </div>
+        </article>
+
+        <article
+          class="group overflow-hidden rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] shadow-sm transition-all hover:border-[#240859]/30 hover:shadow-xl hover:shadow-[#240859]/10"
+          data-aos="fade-up" data-aos-delay="220">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#1B0544]">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80"
+              alt="Clean analytics dashboard"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/900x560/1B0544/9E7CF4?text=Global+Workflows';" />
+          </div>
+          <div class="p-6">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-[#240859]">Execution</span>
+            <h3 class="mt-1.5 font-display text-xl font-bold text-[#1D0A45]">Global Standard Workflows</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#3A2A66]">
+              From script writing and freelance delivery to dropshipping and app reviews, every track runs inside one
+              clear dashboard.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. "6 WAYS TO EARN" INTERACTIVE MATRIX -->
+    <section id="opportunities" class="border-t border-[#240859]/12 bg-[#FBF0B8] py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between" data-aos="fade-up">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#3A2A66]">Primary Feature Hub</p>
+            <h2 class="mt-2 font-display text-3xl font-extrabold text-[#1D0A45] sm:text-4xl">
+              6 Ways to Earn on VexaGigs
+            </h2>
+            <p class="mt-3 text-base text-[#3A2A66]">
+              Once approved as a Vexa-User, all six earning tracks unlock inside one workspace. Filter or click any card
+              to inspect details.
+            </p>
+          </div>
+
+          <div role="tablist" aria-label="Filter earning tracks"
+            class="inline-flex flex-wrap gap-2 rounded-full border border-[#240859]/15 bg-white/80 p-1.5 shadow-sm">
+            <button type="button" data-filter="all"
+              class="filter-btn rounded-full bg-[#240859] px-4 py-2 text-xs font-bold text-[#F7C927] transition-colors">All
+              (6)</button>
+            <button type="button" data-filter="skills"
+              class="filter-btn rounded-full px-4 py-2 text-xs font-semibold text-[#3A2A66] hover:text-[#1D0A45] transition-colors">Skills
+              &amp; Creative</button>
+            <button type="button" data-filter="commerce"
+              class="filter-btn rounded-full px-4 py-2 text-xs font-semibold text-[#3A2A66] hover:text-[#1D0A45] transition-colors">Commerce
+              &amp; Markets</button>
+            <button type="button" data-filter="engagement"
+              class="filter-btn rounded-full px-4 py-2 text-xs font-semibold text-[#3A2A66] hover:text-[#1D0A45] transition-colors">Engagement
+              &amp; Testing</button>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div id="tracks-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7" data-aos="fade-right"
+            data-aos-delay="80"></div>
+          <aside class="lg:col-span-5" data-aos="fade-left" data-aos-delay="140">
+            <div
+              class="sticky top-28 rounded-3xl border border-[#240859]/15 bg-[#FFFFFF] p-7 shadow-xl shadow-[#240859]/10">
+              <div id="inspector-content"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8A. INTERACTIVE 5-STEP WORKFLOW STEPPER -->
+    <section class="mx-auto max-w-7xl px-5 py-20 lg:px-8" data-aos="zoom-in" data-aos-duration="700">
+      <div class="rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-6 shadow-sm sm:p-10">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#240859]">Vexa Freelance Flow</p>
+            <h2 class="mt-1.5 font-display text-2xl font-extrabold text-[#1D0A45] sm:text-3xl">
+              How It Works in 5 Steps
+            </h2>
+          </div>
+          <p class="text-xs font-medium text-[#3A2A66]">Select any step to preview the workspace</p>
+        </div>
+        <div id="stepper-buttons" class="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-5" role="tablist"
+          aria-label="Freelance workflow steps"></div>
+        <div id="stepper-preview" class="mt-6 rounded-2xl border border-[#240859]/12 bg-white p-6 sm:p-7"></div>
+      </div>
+    </section>
+
+    <!-- 8B. 7-SLIDE EDITORIAL SHOWCASE CAROUSEL -->
+    <section class="border-y border-[#240859]/12 bg-[#FBF0B8] py-20 lg:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" data-aos="fade-up">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#240859]">Editorial Showcase</p>
+            <h2 class="mt-2 font-display text-3xl font-extrabold text-[#1D0A45] sm:text-4xl">
+              Inside the VexaGigs Ecosystem
+            </h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="slide-counter" class="text-sm font-bold text-[#1D0A45] tabular-nums">01 / 07</span>
+            <button id="slide-prev" type="button" aria-label="Previous slide"
+              class="flex h-11 w-11 items-center justify-center rounded-full border border-[#240859]/20 bg-white text-[#1D0A45] transition-colors hover:border-[#240859] hover:bg-[#240859] hover:text-[#F7C927]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button id="slide-next" type="button" aria-label="Next slide"
+              class="flex h-11 w-11 items-center justify-center rounded-full border border-[#240859]/20 bg-white text-[#1D0A45] transition-colors hover:border-[#240859] hover:bg-[#240859] hover:text-[#F7C927]">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-[#240859]/10">
+          <div id="slide-progress" class="h-full bg-[#240859] transition-all duration-300" style="width: 14.28%;"></div>
+        </div>
+
+        <div id="carousel-stage" tabindex="0" aria-roledescription="carousel" aria-label="VexaGigs platform stories"
+          class="mt-8 overflow-hidden rounded-3xl border border-[#240859]/15 bg-white shadow-xl shadow-[#240859]/10 outline-none focus-visible:ring-2 focus-visible:ring-[#240859]"
+          data-aos="fade-up" data-aos-delay="100">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <div id="slide-visual"
+              class="relative flex min-h-[300px] flex-col justify-between bg-[#240859] p-8 sm:p-10 lg:col-span-5"></div>
+            <div id="slide-caption" class="flex flex-col justify-center bg-[#FFF9DC] p-8 sm:p-10 lg:col-span-7"></div>
+          </div>
+        </div>
+
+        <div id="slide-dots" class="mt-6 flex flex-wrap items-center justify-center gap-2.5" role="tablist"
+          aria-label="Choose a slide"></div>
+        <div class="mx-auto mt-3 h-[3px] w-36 overflow-hidden rounded-full bg-[#240859]/15" aria-hidden="true">
+          <div id="autoplay-bar" class="autoplay-bar h-full bg-[#240859]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MISSION & GLOBAL IMPACT SECTION -->
+    <section id="mission" class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-6" data-aos="fade-right">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#3A2A66]">Mission &amp; Global Impact</p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold leading-tight text-[#1D0A45] sm:text-4xl lg:text-5xl">
+            Bridging US Opportunity with African Talent.
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[#3A2A66]">
+            VexaGigs was built to empower individuals by providing accessible earning opportunities, encouraging skill
+            development, and creating a trusted global platform where everyone has the chance to earn, grow financially,
+            and build a better future.
+          </p>
+
+          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm">
+              <span class="font-display text-lg font-extrabold text-[#240859] tabular-nums">01</span>
+              <p class="mt-1.5 text-sm font-bold text-[#1D0A45]">Create accessible earning opportunities</p>
+            </div>
+            <div class="rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm">
+              <span class="font-display text-lg font-extrabold text-[#240859] tabular-nums">02</span>
+              <p class="mt-1.5 text-sm font-bold text-[#1D0A45]">Promote financial independence</p>
+            </div>
+            <div class="rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm">
+              <span class="font-display text-lg font-extrabold text-[#240859] tabular-nums">03</span>
+              <p class="mt-1.5 text-sm font-bold text-[#1D0A45]">Empower skills and talents</p>
+            </div>
+            <div class="rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm">
+              <span class="font-display text-lg font-extrabold text-[#240859] tabular-nums">04</span>
+              <p class="mt-1.5 text-sm font-bold text-[#1D0A45]">Contribute to poverty reduction</p>
+            </div>
+          </div>
+
+          <a href="/auths/apply.html">
+              <button type="button"
+            class="mt-8 inline-flex items-center gap-2 rounded-full bg-[#240859] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#240859]/20 transition-all hover:bg-[#2E0C6E] hover:-translate-y-0.5">
+            <span>Apply for Talent</span>
+            <span class="text-[#F7C927]">&rarr;</span>
+          </button>
+          </a>
+        
+        </div>
+
+        <div class="lg:col-span-6" data-aos="fade-left" data-aos-delay="120">
+          <div
+            class="overflow-hidden rounded-[2rem] border border-[#240859]/12 bg-white shadow-2xl shadow-[#240859]/15 aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1100&q=85"
+              alt="Collaborative office team working together on laptops" class="h-full w-full object-cover"
+              onerror="this.src='https://placehold.co/1100x825/240859/F7C927?text=Global+Team+Impact';" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. EXECUTIVE FAQ ACCORDION -->
+    <section id="faq" class="mx-auto max-w-4xl px-5 py-20 lg:px-8">
+      <div class="text-center" data-aos="fade-up">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#240859]">Quick Answers</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold text-[#1D0A45] sm:text-4xl">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="mt-10 space-y-3" data-aos="fade-up" data-aos-delay="80">
+        <details
+          class="group rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm open:border-[#240859]/40">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between font-display text-base font-bold text-[#1D0A45]">
+            Is VexaGigs open to talent across Africa?
+            <span class="ml-4 text-[#240859] transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-[#3A2A66]">
+            Yes. VexaGigs operates out of our new US branch and actively welcomes skilled professionals from Nigeria,
+            Ghana, Kenya, South Africa, and across the continent.
+          </p>
+        </details>
+
+        <details
+          class="group rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm open:border-[#240859]/40">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between font-display text-base font-bold text-[#1D0A45]">
+            How do payouts and verification work?
+            <span class="ml-4 text-[#240859] transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-[#3A2A66]">
+            Once your task, review, or script writing deliverable is approved under our US branch workflow standards,
+            earnings credit directly to your workspace balance for cross-border withdrawal.
+          </p>
+        </details>
+
+        <details
+          class="group rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm open:border-[#240859]/40">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between font-display text-base font-bold text-[#1D0A45]">
+            What is Vexa Script Writing?
+            <span class="ml-4 text-[#240859] transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-[#3A2A66]">
+            Vexa Script Writing lets creators turn storytelling into income by producing engaging scripts, videos, and
+            visual assets shared across WhatsApp, Facebook, TikTok, and Snapchat.
+          </p>
+        </details>
+
+        <details
+          class="group rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm open:border-[#240859]/40">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between font-display text-base font-bold text-[#1D0A45]">
+            Do I need to hold inventory for Vexa Dropshipping?
+            <span class="ml-4 text-[#240859] transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-[#3A2A66]">
+            No. You showcase affordable products, attract buyers, receive orders, and earn profit margins without owning
+            or stocking physical inventory.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. STRUCTURED DEEP ROYAL PURPLE FOOTER (#240859) -->
+  <footer class="border-t border-white/10 bg-[#240859] text-white">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 py-16 md:grid-cols-12 lg:px-8">
+      <div class="md:col-span-4">
+        <div class="flex items-center gap-2.5">
+          <svg class="h-8 w-8" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927" />
+            <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#F7C927" fill-opacity="0.88" />
+            <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927" />
+            <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#F7C927" fill-opacity="0.88" />
+            <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927" />
+            <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#F7C927" fill-opacity="0.88" />
+          </svg>
+          <span class="font-display text-xl font-extrabold">VexaGigs</span>
+        </div>
+        <p class="mt-3 max-w-xs text-sm text-[#EAE4FA]/80">
+          US-headquartered global talent and digital commerce platform operating out of our new US branch, now open to
+          professionals across Africa.
+        </p>
+      </div>
+
+      <div class="md:col-span-4">
+        <h3 class="font-display text-sm font-bold uppercase tracking-widest text-[#F7C927]">Earning Tracks</h3>
+        <ul class="mt-4 grid grid-cols-2 gap-2.5 text-sm text-[#EAE4FA]/85">
+          <li><a href="#opportunities" class="hover:text-[#F7C927]">Vexa Freelance</a></li>
+          <li><a href="#opportunities" class="hover:text-[#F7C927]">Vexa Dropshipping</a></li>
+          <li><a href="#opportunities" class="hover:text-[#F7C927]">Vexa Script Writing</a></li>
+          <li><a href="#opportunities" class="hover:text-[#F7C927]">Vexa Adverts Stream</a></li>
+          <li><a href="#opportunities" class="hover:text-[#F7C927]">App/Web Test Hub</a></li>
+          <li><a href="#opportunities" class="hover:text-[#F7C927]">Stock/Forex Trading</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h3 class="font-display text-sm font-bold uppercase tracking-widest text-[#F7C927]">Talent Updates</h3>
+        <p class="mt-3 text-sm text-[#EAE4FA]/80">Get notified about new US branch openings and verified cohorts.</p>
+        <form id="footer-waitlist-form" class="mt-4 flex flex-col gap-2.5 sm:flex-row">
+          <input id="footer-email" type="email" required placeholder="you@domain.com"
+            class="w-full rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/50 outline-none focus:border-[#F7C927]" />
+          <button type="submit"
+            class="shrink-0 rounded-full bg-[#F7C927] px-5 py-2.5 text-sm font-bold text-[#1D0A45] transition-colors hover:bg-[#ffda52]">
+            Apply for Talent
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-[#EAE4FA]/60">
+      &copy; <span id="year">2026</span> VexaGigs US Branch. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- 12A. APPLICATION MODAL ("Apply for Talent") -->
+  <div id="apply-modal"
+    class="fixed inset-0 z-[9000] hidden items-center justify-center bg-[#1B0544]/80 p-4 backdrop-blur-sm" role="dialog"
+    aria-modal="true" aria-labelledby="apply-modal-title">
+    <div class="w-full max-w-md rounded-3xl border border-[#240859]/15 bg-[#FFF9DC] p-7 text-[#1D0A45] shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#240859]">US Branch Application</span>
+          <h3 id="apply-modal-title" class="mt-1 font-display text-2xl font-extrabold">Apply for Talent</h3>
+        </div>
+        <button id="close-apply-modal" type="button" aria-label="Close modal"
+          class="flex h-9 w-9 items-center justify-center rounded-full border border-[#240859]/20 text-[#1D0A45] hover:bg-[#240859] hover:text-white">
+          &times;
+        </button>
+      </div>
+      <form id="apply-form" class="mt-5 space-y-4">
+        <div>
+          <label for="applicant-name" class="block text-xs font-bold text-[#3A2A66]">Full Name</label>
+          <input id="applicant-name" type="text" required placeholder="e.g. Chidinma Okafor"
+            class="mt-1 w-full rounded-xl border border-[#240859]/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#240859]" />
+        </div>
+        <div>
+          <label for="applicant-email" class="block text-xs font-bold text-[#3A2A66]">Email Address</label>
+          <input id="applicant-email" type="email" required placeholder="you@domain.com"
+            class="mt-1 w-full rounded-xl border border-[#240859]/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#240859]" />
+        </div>
+        <div>
+          <label for="applicant-track" class="block text-xs font-bold text-[#3A2A66]">Primary Earning Track</label>
+          <select id="applicant-track"
+            class="mt-1 w-full rounded-xl border border-[#240859]/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#240859]">
+            <option value="Vexa Freelance">Vexa Freelance</option>
+            <option value="Vexa Dropshipping">Vexa Dropshipping</option>
+            <option value="Vexa Script Writing">Vexa Script Writing</option>
+            <option value="Vexa Adverts Stream">Vexa Adverts Stream</option>
+            <option value="App/Web Test Hub">App/Web Test Hub</option>
+            <option value="Stock/Forex Trading">Stock/Forex Trading</option>
+          </select>
+        </div>
+        <button type="submit"
+          class="w-full rounded-full bg-[#240859] py-3.5 text-sm font-bold text-[#F7C927] shadow-lg transition-all hover:bg-[#2E0C6E]">
+          Submit Talent Application &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 12B. FULL-SCREEN REGISTRATION LOADING OVERLAY (z-[9999]) -->
+  <div id="registration-overlay"
+    class="fixed inset-0 z-[9999] hidden flex-col items-center justify-center bg-[#240859]/95 px-6 text-center backdrop-blur-md"
+    role="status" aria-live="assertive">
+    <div class="mx-auto flex w-full max-w-md flex-col items-center">
+      <div class="relative flex h-24 w-24 items-center justify-center">
+        <span class="pulse-ring absolute inset-0 rounded-full border-2 border-[#F7C927]/60"></span>
+        <svg id="reg-hex" class="hex-spinner h-16 w-16" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927" />
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#F7C927" fill-opacity="0.88" />
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927" />
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#F7C927" fill-opacity="0.88" />
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927" />
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#F7C927" fill-opacity="0.88" />
+        </svg>
+      </div>
+      <h3 id="reg-status" class="mt-7 font-display text-2xl font-extrabold text-white">Submitting your talent profile...
+      </h3>
+      <p id="reg-sub" class="mt-2 text-sm text-[#FBF0B8]/85">Please keep this window open</p>
+      <div class="mt-6 h-2 w-full overflow-hidden rounded-full bg-white/15">
+        <div id="reg-bar" class="h-full w-0 rounded-full bg-[#F7C927] transition-all duration-300"></div>
+      </div>
+      <p id="reg-pct" class="mt-2 text-xs font-bold text-[#9E7CF4] tabular-nums">0%</p>
+      <button id="reg-done-btn" type="button"
+        class="mt-7 hidden rounded-full bg-[#F7C927] px-8 py-3 text-sm font-extrabold text-[#1D0A45] hover:bg-[#ffda52]">
+        Done / Continue
+      </button>
+    </div>
+  </div>
+
+  <!-- AOS Library -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- js -->
+  <script src="/js/app.js"></script>
+</body>
+
+</html>

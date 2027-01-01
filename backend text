@@ -1,0 +1,92 @@
+# VexaGigs — Backend Developer Handoff Brief
+Below is a full breakdown of how the system works and what needs to be built on the backend.
+
+---
+
+## 1. System Overview & User Flow
+
+1. Authentication & Onboarding:
+   - Users create an account and log in.
+   - Before full workspace access is granted, users go to `dashboard/Employeefee.html` to pay the Employee Onboarding Fee via Naira bank transfer (non-OPay warning is displayed) and upload a payment receipt.
+   - Admin reviews and approves the receipt in `admin.html`.
+   - Once approved, the Naira payment is converted to USD at the company exchange rate and displayed in `dashboard/Employeefeewallet.html`, where the user clicks "Submit to get employed at VexaGigs" to finalize onboarding.
+
+2. Earning Modules (User Dashboard):
+   - Once active, users can earn USD across multiple modules:
+     - Freelance (`dashboard/freelance.html`) — Browse and apply/submit deliverables for client jobs (Graphics Design, Video & Social, Research).
+     - Script Writing (`dashboard/script-writing.html`) — Accept and submit scripts/copy.
+     - ScenarioX (`dashboard/scenarioX.html`) — Read prompts/questions posted by admin and submit written replies.
+     - Advert Stream (`dashboard/ads-stream.html`) — Watch brand video ads for a required countdown duration, answer an optional 1-question verification check, and claim rewards.
+     - App/Web Test-Hub (`dashboard/test-hub.html`) — Test apps/websites following a step checklist, select bug severity, submit feedback, and upload screenshot/PDF evidence.
+     - Trading Desk (`dashboard/trading.html`) — Trade Forex & Crypto pairs using $100.00 in company-funded capital following live Company Signals pushed by admin. Users keep 50% of profits (configurable in admin).
+     - Partnership / Referrals (`dashboard/referrals.html`) — Note: UI uses the term "Partnership" / "Partner" everywhere instead of "Referral." Users share a unique link/code and earn commissions on joined partners.
+
+3. Withdrawals & Payout Clearance:
+   - Users request withdrawals on `dashboard/payouts.html` from two separate balances: Company Income Payout and Partnership Payout.
+   - Before a payout is finalized, users pay the US Tax & World Bank Charges on `dashboard/payoutcharge.html` and upload proof of payment.
+   - Admin verifies the payment receipt and approves/rejects the payout in `admin.html`.
+
+4. Admin Control Panel (`admin.html`):
+   - A single-file, black-and-white SPA with 11 tabs covering Overview & Global Config, Payment Verification (Employee Fee + Payout Charge), Freelance, Job Applications, Script Writing, ScenarioX, Payouts, Advert Stream, App/Web Test, Trading Signals, and Settings & Security.
+
+---
+
+## 2. File-by-File Map & Existing Frontend Hooks
+
+Every page already exposes global JavaScript functions so you don't need to rewrite the UI—just fetch data from your database/API and pass it into these functions:
+
+- `dashboard/ads-stream.html` — Video ad viewing, countdown timer, verification
+  Hooks: `window.renderCampaigns(campaigns)`, `window.openAdPlayer(id)`, `window.updateAdsKPIs({...})`
+
+- `dashboard/test-hub.html` — QA missions, checklist, bug report & screenshot upload
+  Hooks: `window.renderTestMissions(missions)`, `window.openTestModal(id)`, `window.updateTestKPIs({...})`
+
+- `dashboard/trading.html` — $100 company capital trading, chart, live signals, history
+  Hooks: `window.renderPairs(pairs)`, `window.renderSignals(signals)`, `window.renderTradeHistory(history)`, `window.updateTradingKPIs({...})`
+
+- `dashboard/referrals.html` — Unique partnership link, KPIs, partner records table
+  Hooks: `window.setPartnershipLink(url, code)`, `window.updatePartnershipKPIs({...})`, `window.renderPartnerRecords(records)`
+
+- `dashboard/payouts.html` — Dual withdrawal forms, Live Payouts feed, user history
+  Hooks: `window.updatePayoutKPIs({...})`, `window.renderPayoutHistory(records)`, `window.pushLivePayout(entry)`
+
+- `dashboard/settings.html` — Profile, saved payout details, password, 2FA, logout
+  Hooks: `window.populateSettingsProfile(profile)`, `window.getSettingsPayload()`
+
+- `dashboard/Employeefee.html` — Naira bank transfer details + receipt upload
+  Hooks: `window.setOnboardingBankDetails({...})`, `window.setOnboardingFeeStatus(status)`
+
+- `dashboard/Employeefeewallet.html` — Converted USD balance + employment submission
+  Hooks: `window.setEmployeeDollarWallet({...})`, `window.setEmploymentStatus(status)`
+
+- `dashboard/payoutcharge.html` — US Tax & World Bank Charges transfer + receipt upload
+  Hooks: `window.setPayoutChargeBankDetails({...})`, `window.setPayoutChargeStatus(status)`
+
+- `admin.html` — Full 11-module admin SPA + global pricing/gateway config
+  Hooks: `window.adminState`, `window.renderAllTables()`, `window.openReceiptModal(url)`
+
+(Note: All pages share `localStorage.getItem('vexagigs-theme')` for Light/Dark mode persistence. Please preserve that key.)
+
+---
+
+## 3. Core Backend Tasks to Build & Fix
+
+1. Authentication & Role-Based Access Control (RBAC):
+   - Protect all `dashboard/*.html` routes for authenticated users and lock `admin.html` strictly to admin roles.
+   - Wire up the Log Out modal in `settings.html` and `admin.html`, plus the password update and 2FA settings.
+
+2. Database Schema & Collections/Tables:
+   - Users & Balances: Profile info, saved payout method, onboarding status (`unpaid`, `pending_review`, `approved`, `employed`), `companyIncomeBalance`, `partnershipBalance`, `tradingCapital` (default $100), `totalWithdrawn`, `pendingPayouts`, unique `partnerCode`, `referredBy`.
+   - Platform Config (Admin-Editable):
+     - Payment Gateways: Bank name, account name, account number, fee amount (NGN/USD), exchange rate, and warning text for both Employee Onboarding Fee and US Tax & World Bank Charges.
+     - Global Earnings & Rules: Configurable reward rates for Freelance, Script Writing, ScenarioX, Advert Stream, App/Web Test, trading capital, profit split %, partnership commission %, and minimum withdrawal.
+   - Payments & Verification: Store uploaded receipt URLs (file storage), sender name/reference, amount, bank, date, and status (`pending`, `approved`, `rejected`) for both onboarding fees and payout charges.
+   - Jobs, Ads, Tests & Scenarios: Admin-created items (with delete support) and user submissions/replies linked by `userId` and `itemId`.
+   - Trading Signals & Trade History: Admin-published signals (`pair`, `direction`, `entry`, `tp`, `sl`, `timeframe`, `status`) and user trade records with automatic 50% profit-split calculation.
+   - Payout Requests: Track withdrawal source (`company_income` vs. `partnership`), method, destination details, amount, status, and timestamps.
+
+3. Replace Local/Placeholder Behavior:
+   - Move all file uploads (receipts, QA screenshots, user avatars) from local browser previews to cloud storage (e.g., Firebase Storage / S3) and save the resulting URLs.
+   - Replace the simulated `localStorage` status flags (`vexagigs_onboarding_fee_status`, `vexagigs_employment_submitted`, `vexagigs_payout_charge_status`, `vexagigs_ads_watched`, `vexagigs_test_drafts`) with real database state synced across devices.
+   - Replace the JS-rotated array in `payouts.html`'s Live Payouts feed with real approved payouts (or keep a hybrid feed if preferred).
+   - Ensure Approve / Reject / Approve All actions in `admin.html` atomically update both the submission status and the user's USD wallet balance / KPI counters on the server side (never trust client-side balance calculations).

@@ -1,0 +1,96 @@
+add that page reloading stuff that will load once the user register on the site.
+chnage the nav link i told you want i it to look like a US company change it to look more professional, make the border of the navbar round 
+anyway you see "sign up" chnage it to "apply for talent" so any other thing
+remove that "digital skill & ecosystem . @vexagigsweb"
+i want this to be like a US company so if the user enters the landing page they should see something like "welcome to vexagigs a US company that now allow african to join we got our new branch at US"
+in the hero section at the right side of the hero page add a backgound video that will be playing automatically.
+chnage another part of the landing page make it to look like a real US company
+add images and video to any place that it will be nice
+make the UI premium and clean. restructure the landing page and give me a better one
+
+
+
+
+vexagigs-frontend/
+├── index.html                  # Main Landing Page (US-branch, cream/purple UI)
+├── auth/                       # Authentication pages
+│   ├── login.html
+│   ├── apply.html              # "Apply for Talent" registration flow
+│   └── forgot-password.html
+│
+├── dashboard/                  # User / Talent Dashboard
+│   ├── index.html              # Overview (available balance, active tasks, stats)
+│   ├── freelance.html          # Vexa Freelance (find, accept, submit jobs)
+│   ├── dropshipping.html       # Vexa Dropshipping catalog & orders
+│   ├── script-writing.html     # Vexa Script Writing (tasks & submissions)
+│   ├── ads-stream.html         # Vexa Adverts Stream
+│   ├── test-hub.html           # App & Website Test-Hub
+│   ├── trading.html            # Stock / Forex Trading
+│   ├── wallet.html             # Withdrawals, transactions, payout methods
+│   └── profile.html            # Account settings & verification
+│
+├── admin/                      # Admin Dashboard
+│   ├── index.html              # Admin overview (users, payouts, platform metrics)
+│   ├── users.html              # Manage talents, approve/suspend accounts
+│   ├── tasks.html              # Create & approve gigs/tasks across all 6 tracks
+│   ├── payouts.html            # Review & process withdrawal requests
+│   ├── submissions.html        # Review user work (freelance, scripts, reviews)
+│   └── settings.html           # Platform config, rates, branch announcements
+│
+├── assets/                     # Static media (shared across the whole site)
+│   ├── images/
+│   │   ├── logo.svg            # VexaGigs hexagonal mark
+│   │   ├── hero-poster.jpg     # Fallback poster for hero video
+│   │   └── tracks/             # Images for the 6 earning tracks
+│   ├── videos/
+│   │   └── office-hero.mp4     # Local hero video (people working in office)
+│   └── icons/                  # Custom SVGs / favicons
+│
+├── css/
+│   ├── global.css              # Brand CSS variables (#FBF0B8, #240859, #F7C927)
+│   ├── animations.css          # Preloader, marquee, AOS overrides
+│   ├── landing.css             # Landing-page-only styles
+│   └── dashboard.css           # Shared sidebar/topbar layout for User & Admin
+│
+├── js/
+│   ├── config.js               # API base URL / Firebase config & constants
+│   ├── utils.js                # Helpers (format currency, toast alerts, loaders)
+│   ├── auth.js                 # Login, Apply for Talent, session/token checks
+│   ├── landing/
+│   │   ├── preloader.js        # "Welcome to a US Company" screen
+│   │   ├── tracks.js           # 6 Ways to Earn interactive matrix
+│   │   ├── slideshow.js        # 7-slide showcase carousel
+│   │   └── main.js             # Navbar, modal, AOS init, scroll progress bar
+│   ├── dashboard/
+│   │   ├── layout.js           # Shared user sidebar, mobile drawer, header
+│   │   ├── wallet.js           # Wallet & payout interactions
+│   │   └── tracks-app.js       # Task listing, accept & submit logic
+│   └── admin/
+│       ├── layout.js           # Shared admin sidebar & route protection
+│       ├── users.js            # User table, search, filter, actions
+│       └── approvals.js        # Approve/reject tasks & withdrawals
+│
+├── .gitignore
+├── vercel.json                 # Clean URLs & rewrites (optional for Vercel)
+└── README.md                   # Project setup & backend handoff notes
+
+
+
+1. the dashboard will have side navbar :Dashboard, freelance, vexagigs scenarioX, script writing, advert stream, app/web test, Trading, vexagigs payout, settings.
+2. once the user enters the dashboard they should be a pop-up that will say "welcome to vexagigs, a platform that you work for company in US and get paid in dollar, tell your friends and family about this great opporunity" just look for how to rearrange the words very well
+3. at the top of the dashboard they should be a header that will have: light/dark mode, the light mode should be the cream color, the dark mode should be the purple. add other neccessary thing that is suppose to be in the header
+4. after the header is greeting like "goood morning, Guzy"
+5. after greeting are cards like: Total Income, freelance income, scenarioX income, script income, advert income, app/web income, trading income. this cards should be in a slide on s i want the card to look like the card in the image i uploaded
+6. after card they should a quick access card listing the feature of the site but you will use this text instead "company work" not "quick access"
+7. after this should be a box now this will be a list of people and different county that is automatically popping in side the box live. use javascript to do this, it should have minimuim of 75 different from  differnt company. it will have the person name country and flag, and something like(just withdrawal $100). you can give it title like company Testimony Hubs
+3. i want the UI to look like this image i upload in small screen
+
+
+
+
+
+1. this is what will be in trading.html will be cards like total income,company money that you can use and trade (the company gives them $100), total trade taken(the loss and win)
+it will have a pop-up like trade with the company money and earn 50% of th profit
+2. it will have  a list of currency, crypto pairs with buy and sell button, it will have charts
+3. it will have a box beside, this is where the company will be sending signals because they will have to follow the signals
+4. it will have table of trading history

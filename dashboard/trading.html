@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vexa Trading Desk — VexaGigs US Branch Workspace</title>
+  <meta name="description" content="Trade forex and crypto pairs using $100.00 company capital. Follow verified signals and earn a 50% profit split on VexaGigs." />
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            vexa: {
+              cream: '#FBF0B8',
+              creamSoft: '#FFF9DC',
+              purple: '#240859',
+              purpleDeep: '#1B0544',
+              ink: '#1D0A45',
+              inkMuted: '#3A2A66',
+              gold: '#F7C927',
+              violet: '#9E7CF4',
+              emerald: '#10B981',
+              rose: '#F43F5E',
+            }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ===========================
+       VEXAGIGS DUAL THEME TOKENS
+       =========================== */
+    :root {
+      --bg-canvas: #FBF0B8;
+      --bg-surface: #FFF9DC;
+      --bg-surface-elevated: #FFFFFF;
+      --border-hairline: rgba(36, 8, 89, 0.12);
+      --text-primary: #1D0A45;
+      --text-secondary: #3A2A66;
+    }
+
+    html.dark {
+      --bg-canvas: #1B0544;
+      --bg-surface: #240859;
+      --bg-surface-elevated: #2D0C6B;
+      --border-hairline: rgba(255, 255, 255, 0.10);
+      --text-primary: #FFFFFF;
+      --text-secondary: #EAE4FA;
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Hide scrollbar utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Pulsing live feed dot */
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    .live-dot { animation: livePulse 1.6s ease-in-out infinite; }
+
+    /* Modal entrance */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-in { animation: modalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Toast entrance */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-in { animation: toastIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    canvas#tradingChart {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ===========================
+       1. DESKTOP FIXED SIDEBAR (All 10 Links, w-64, hidden < lg)
+       =========================== -->
+  <aside
+    aria-label="Workspace navigation"
+    class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-[#240859]/12 bg-[#FFF9DC] transition-colors duration-300 dark:border-white/10 dark:bg-[#160438] lg:flex"
+  >
+    <!-- Brand Mark -->
+    <div class="flex h-20 items-center gap-3 border-b border-[#240859]/12 px-6 dark:border-white/10">
+      <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+        <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+        <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+        <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+        <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+        <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+      </svg>
+      <div class="leading-tight">
+        <span class="block font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">VexaGigs</span>
+        <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#3A2A66]/70 dark:text-[#EAE4FA]/65">US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <!-- All 10 Navigation Links -->
+    <nav class="flex-1 overflow-y-auto px-3 py-5 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="freelance.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Freelance</span>
+      </a>
+      <a href="scenarioX.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>ScenarioX</span>
+      </a>
+      <a href="script-writing.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Script Writing</span>
+      </a>
+      <a href="ads-stream.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        <span>Advert Stream</span>
+      </a>
+      <a href="test-hub.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+        <span>App/Web Test</span>
+      </a>
+      <a href="trading.html" aria-current="page" class="flex items-center gap-3 rounded-xl bg-[#240859] px-3.5 py-2.5 text-sm font-bold text-[#F7C927] shadow-sm dark:bg-[#F7C927] dark:text-[#1D0A45]">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Trading</span>
+      </a>
+      <a href="referrals.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Parntership</span>
+      </a>
+      <a href="/dashboard/payouts.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        <span>Payouts</span>
+      </a>
+      <a href="profile.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] transition-colors hover:bg-[#240859]/5 hover:text-[#1D0A45] dark:text-[#EAE4FA]/80 dark:hover:bg-white/10 dark:hover:text-white">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- Logout Separated at Bottom -->
+    <div class="border-t border-[#240859]/12 p-3 dark:border-white/10">
+      <a href="../auth/login.html" class="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MOBILE SLIDE-OUT DRAWER (< lg) -->
+  <div id="mobileDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+  <aside
+    id="mobileDrawer"
+    aria-label="Mobile navigation drawer"
+    class="fixed inset-y-0 left-0 z-[60] flex w-72 -translate-x-full flex-col border-r border-[#240859]/12 bg-[#FFF9DC] shadow-2xl transition-transform duration-300 ease-out dark:border-white/10 dark:bg-[#160438] lg:hidden"
+  >
+    <div class="flex h-20 items-center justify-between border-b border-[#240859]/12 px-5 dark:border-white/10">
+      <div class="flex items-center gap-2.5">
+        <svg class="h-8 w-8" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 3L33.5 8.5L24 21.5L14.5 8.5L24 3Z" fill="#F7C927"/>
+          <path d="M36 10L43 21.5L27 22.5L35 9.5L36 10Z" fill="#240859"/>
+          <path d="M43 26.5L36 38L27 25.5L43 26.5Z" fill="#F7C927"/>
+          <path d="M24 45L14.5 39.5L24 26.5L33.5 39.5L24 45Z" fill="#240859"/>
+          <path d="M12 38L5 26.5L21 25.5L12 38Z" fill="#F7C927"/>
+          <path d="M5 21.5L12 10L21 22.5L5 21.5Z" fill="#240859"/>
+        </svg>
+        <span class="font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">VexaGigs</span>
+      </div>
+      <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#240859]/15 text-lg text-[#1D0A45] dark:border-white/15 dark:text-white">
+        &times;
+      </button>
+    </div>
+    <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <a href="index.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Dashboard</a>
+      <a href="freelance.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Freelance</a>
+      <a href="scenarioX.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">ScenarioX</a>
+      <a href="script-writing.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Script Writing</a>
+      <a href="ads-stream.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Advert Stream</a>
+      <a href="test-hub.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">App/Web Test</a>
+      <a href="trading.html" aria-current="page" class="block rounded-xl bg-[#240859] px-3.5 py-2.5 text-sm font-bold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">Trading</a>
+      <a href="referrals.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Partnership</a>
+      <a href="/dashboard/payouts.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Payouts</a>
+      <a href="profile.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#3A2A66] hover:bg-[#240859]/5 dark:text-[#EAE4FA]/85 dark:hover:bg-white/10">Settings</a>
+    </nav>
+    <div class="border-t border-[#240859]/12 p-3 dark:border-white/10">
+      <a href="../auth/login.html" class="block rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 hover:bg-rose-500/10 dark:text-rose-400">Logout</a>
+    </div>
+  </aside>
+
+  <!-- ===========================
+       2. FIXED FROSTED TOP HEADER
+       =========================== -->
+  <header class="fixed top-0 left-0 right-0 z-30 flex h-16 items-center justify-between border-b border-[#240859]/12 bg-[#FBF0B8]/85 px-4 backdrop-blur-md transition-colors duration-300 dark:border-white/10 dark:bg-[#1B0544]/85 sm:px-6 lg:left-64 lg:h-20">
+    <div class="flex items-center gap-3">
+      <button
+        id="openDrawerBtn"
+        type="button"
+        aria-label="Open navigation menu"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-[#240859]/12 bg-white text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white lg:hidden"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#240859]/12 bg-white px-3.5 py-1.5 text-xs font-bold text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white">
+        <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+        <span>US Branch &bull; USD</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- Light / Dark Mode Toggle -->
+      <button
+        id="themeToggleBtn"
+        type="button"
+        aria-label="Toggle light and dark theme"
+        class="flex h-10 w-10 items-center justify-center rounded-full border border-[#240859]/12 bg-white text-[#1D0A45] shadow-sm transition-transform active:scale-95 dark:border-white/10 dark:bg-[#240859] dark:text-[#F7C927]"
+      >
+        <svg id="sunIcon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg id="moonIcon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+
+      <!-- Notification Bell -->
+      <div class="relative">
+        <button
+          id="notifBtn"
+          type="button"
+          aria-label="Notifications"
+          aria-expanded="false"
+          class="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#240859]/12 bg-white text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-[#F7C927] ring-2 ring-white dark:ring-[#240859]"></span>
+        </button>
+        <div id="notifDropdown" class="absolute right-0 mt-2 hidden w-72 rounded-2xl border border-[#240859]/12 bg-white p-4 shadow-2xl dark:border-white/10 dark:bg-[#240859]">
+          <div class="flex items-center justify-between border-b border-[#240859]/10 pb-2.5 dark:border-white/10">
+            <span class="font-display text-sm font-bold text-[#1D0A45] dark:text-white">Notifications</span>
+            <span class="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-bold text-[#10B981]">Live</span>
+          </div>
+          <p class="py-5 text-center text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/70">
+            New company signals and trade execution updates will appear here.
+          </p>
+        </div>
+      </div>
+
+      <!-- User Avatar Dropdown -->
+      <div class="relative">
+        <button
+          id="avatarBtn"
+          type="button"
+          aria-label="User menu"
+          aria-expanded="false"
+          class="flex items-center gap-2 rounded-full border border-[#240859]/12 bg-white p-1 pr-3 shadow-sm dark:border-white/10 dark:bg-[#240859]"
+        >
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#240859] font-display text-xs font-extrabold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">
+            GZ
+          </span>
+          <span class="hidden text-xs font-bold text-[#1D0A45] dark:text-white sm:inline">Guzy</span>
+        </button>
+        <div id="avatarDropdown" class="absolute right-0 mt-2 hidden w-48 rounded-2xl border border-[#240859]/12 bg-white p-2 shadow-2xl dark:border-white/10 dark:bg-[#240859]">
+          <a href="profile.html" class="block rounded-xl px-3.5 py-2 text-xs font-semibold text-[#1D0A45] hover:bg-[#240859]/5 dark:text-white dark:hover:bg-white/10">Profile &amp; Settings</a>
+          <a href="/dashboard/payouts.html" class="block rounded-xl px-3.5 py-2 text-xs font-semibold text-[#1D0A45] hover:bg-[#240859]/5 dark:text-white dark:hover:bg-white/10">Payouts</a>
+          <div class="my-1 border-t border-[#240859]/10 dark:border-white/10"></div>
+          <a href="../auth/login.html" class="block rounded-xl px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-500/10 dark:text-rose-400">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===========================
+       3. MAIN WORKSPACE CONTENT
+       =========================== -->
+  <main class="px-4 pt-24 pb-28 sm:px-6 lg:ml-64 lg:px-8 lg:pt-28 lg:pb-10">
+    <div class="mx-auto max-w-7xl space-y-6">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 class="font-display text-3xl font-extrabold tracking-tight text-[#1D0A45] dark:text-white sm:text-4xl">
+            Vexa Trading Desk
+          </h1>
+          <p class="mt-1.5 max-w-2xl text-sm text-[#3A2A66]/85 dark:text-[#EAE4FA]/75 sm:text-base">
+            Trade forex and crypto pairs using company capital. Follow live signals and earn 50% profit split.
+          </p>
+        </div>
+        <div class="inline-flex w-fit items-center gap-2 rounded-full border border-[#240859]/12 bg-white px-4 py-2 text-xs font-bold text-[#1D0A45] shadow-sm dark:border-white/10 dark:bg-[#240859] dark:text-white">
+          <span class="h-2 w-2 rounded-full bg-[#F7C927]"></span>
+          <span>50/50 Profit Split</span>
+        </div>
+      </section>
+
+      <!-- 3 Summary KPI Cards -->
+      <section class="grid grid-cols-1 gap-4 sm:grid-cols-3" aria-label="Trading Desk Summary">
+        <!-- Total Trading Income -->
+        <div class="rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#240859]">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#3A2A66] dark:text-[#EAE4FA]/75">
+              Total Trading Income
+            </span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7C927]/25 text-[#240859] dark:text-[#F7C927]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 12h5v4h-5a2 2 0 0 1 0-4z"/>
+              </svg>
+            </span>
+          </div>
+          <p id="kpiTradingIncome" data-balance="trading-income" class="font-display text-3xl font-extrabold tracking-tight tabular-nums text-[#1D0A45] dark:text-white">
+            $0.00
+          </p>
+          <p class="mt-1 text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">
+            Your 50% profit share
+          </p>
+        </div>
+
+        <!-- Company Trading Capital -->
+        <div class="rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#240859]">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#3A2A66] dark:text-[#EAE4FA]/75">
+              Company Trading Capital
+            </span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#9E7CF4]/20 text-[#240859] dark:text-[#C4B5FD]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8m-2-6c0-.8.9-1.5 2-1.5s2 .7 2 1.5-.9 1.5-2 1.5-2 .7-2 1.5.9 1.5 2 1.5 2-.7 2-1.5"/>
+              </svg>
+            </span>
+          </div>
+          <p id="kpiCompanyMoney" data-balance="company-capital" class="font-display text-3xl font-extrabold tracking-tight tabular-nums text-[#1D0A45] dark:text-white">
+            $100.00
+          </p>
+          <p class="mt-1 text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">
+            Available company funds
+          </p>
+        </div>
+
+        <!-- Total Trades Taken -->
+        <div class="rounded-2xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5 dark:border-white/10 dark:bg-[#240859]">
+          <div class="mb-3 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#3A2A66] dark:text-[#EAE4FA]/75">
+              Total Trades Taken
+            </span>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#10B981]/15 text-[#10B981]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+              </svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-3">
+            <p id="kpiTotalTrades" data-stat="trades-total" class="font-display text-3xl font-extrabold tracking-tight tabular-nums text-[#1D0A45] dark:text-white">
+              0
+            </p>
+            <div class="flex items-center gap-1.5">
+              <span id="kpiWinsPill" class="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[11px] font-bold text-[#10B981] tabular-nums">0W</span>
+              <span id="kpiLossesPill" class="rounded-full bg-[#F43F5E]/15 px-2 py-0.5 text-[11px] font-bold text-[#F43F5E] tabular-nums">0L</span>
+            </div>
+          </div>
+          <p class="mt-1 text-xs text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">
+            Win &amp; loss tracker
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Trading Terminal Grid -->
+      <section class="grid grid-cols-1 gap-4 xl:grid-cols-12" aria-label="Trading Terminal">
+
+        <!-- LEFT / MAIN COLUMN (xl:col-span-8) -->
+        <div class="space-y-4 xl:col-span-8">
+
+          <!-- 1. Interactive Chart Card -->
+          <div class="rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-4 shadow-sm dark:border-white/10 dark:bg-[#240859] sm:p-5">
+            <!-- Chart Header -->
+            <div class="flex flex-col gap-3 border-b border-[#240859]/10 pb-4 dark:border-white/10 sm:flex-row sm:items-center sm:justify-between">
+              <div class="flex items-center gap-3">
+                <span id="chartPairBadge" class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#240859] font-display text-xs font-extrabold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">
+                  EU
+                </span>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 id="chartPairTitle" class="font-display text-lg font-extrabold text-[#1D0A45] dark:text-white">EUR/USD</h2>
+                    <span id="chartMarketType" class="rounded-full bg-[#240859]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#1D0A45] dark:bg-white/10 dark:text-[#F7C927]">Forex</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span id="chartLivePrice" class="font-display text-sm font-bold tabular-nums text-[#1D0A45] dark:text-white">1.0842</span>
+                    <span id="chartPriceChange" class="text-xs font-bold tabular-nums text-[#10B981]">+0.18%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Timeframe Pills -->
+                <div class="flex items-center gap-1 rounded-xl bg-[#240859]/6 p-1 dark:bg-white/5" role="group" aria-label="Chart timeframe">
+                  <button type="button" data-tf="15m" class="tf-pill rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#3A2A66] transition-all dark:text-[#EAE4FA]/80">15m</button>
+                  <button type="button" data-tf="1H" class="tf-pill rounded-lg bg-[#240859] px-2.5 py-1 text-[11px] font-bold text-[#F7C927] transition-all dark:bg-[#F7C927] dark:text-[#1D0A45]">1H</button>
+                  <button type="button" data-tf="4H" class="tf-pill rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#3A2A66] transition-all dark:text-[#EAE4FA]/80">4H</button>
+                  <button type="button" data-tf="1D" class="tf-pill rounded-lg px-2.5 py-1 text-[11px] font-semibold text-[#3A2A66] transition-all dark:text-[#EAE4FA]/80">1D</button>
+                </div>
+
+                <!-- Quick BUY / SELL Buttons -->
+                <button id="chartBuyBtn" type="button" class="rounded-xl bg-[#10B981] px-4 py-2 text-xs font-extrabold text-white shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-emerald-600">
+                  BUY
+                </button>
+                <button id="chartSellBtn" type="button" class="rounded-xl bg-[#F43F5E] px-4 py-2 text-xs font-extrabold text-white shadow-sm transition-transform hover:-translate-y-0.5 hover:bg-rose-600">
+                  SELL
+                </button>
+              </div>
+            </div>
+
+            <!-- Responsive HTML5 Canvas Chart Container -->
+            <div class="relative mt-4 h-[300px] w-full overflow-hidden rounded-2xl bg-white/80 dark:bg-[#1B0544]/75">
+              <canvas id="tradingChart" aria-label="Interactive price candlestick chart"></canvas>
+              <div id="chartTooltip" class="pointer-events-none absolute top-3 left-3 hidden rounded-xl border border-[#240859]/12 bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#1D0A45] shadow-lg backdrop-blur-md tabular-nums dark:border-white/10 dark:bg-[#240859]/95 dark:text-white"></div>
+            </div>
+          </div>
+
+          <!-- 2. Currency & Crypto Pairs List -->
+          <div class="rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-4 shadow-sm dark:border-white/10 dark:bg-[#240859] sm:p-5">
+            <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <h2 class="font-display text-base font-extrabold text-[#1D0A45] dark:text-white">Markets &amp; Pairs</h2>
+              <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-xl bg-[#240859]/6 p-1 dark:bg-white/5" role="tablist" aria-label="Market category filter">
+                <button type="button" data-market-tab="All" role="tab" aria-selected="true" class="market-tab whitespace-nowrap rounded-lg bg-[#240859] px-3.5 py-1.5 text-xs font-bold text-[#F7C927] transition-all dark:bg-[#F7C927] dark:text-[#1D0A45]">All Pairs</button>
+                <button type="button" data-market-tab="Forex" role="tab" aria-selected="false" class="market-tab whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold text-[#3A2A66] transition-all dark:text-[#EAE4FA]/80">Forex</button>
+                <button type="button" data-market-tab="Crypto" role="tab" aria-selected="false" class="market-tab whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold text-[#3A2A66] transition-all dark:text-[#EAE4FA]/80">Crypto</button>
+              </div>
+            </div>
+
+            <div id="pairsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (xl:col-span-4): Company Signals Box -->
+        <aside class="flex flex-col rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm dark:border-white/10 dark:bg-[#240859] xl:col-span-4">
+          <div class="flex items-center justify-between border-b border-[#240859]/10 pb-3.5 dark:border-white/10">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-[#1D0A45] dark:text-white">Company Signals</h2>
+              <p class="text-[11px] text-[#3A2A66]/75 dark:text-[#EAE4FA]/65">Follow verified trade setups</p>
+            </div>
+            <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#10B981]/15 px-3 py-1 text-[10px] font-bold text-[#10B981]">
+              <span class="live-dot h-2 w-2 rounded-full bg-[#10B981]"></span>
+              Live Feed
+            </span>
+          </div>
+
+          <div id="signalsFeed" class="mt-4 flex-1 space-y-3 overflow-y-auto max-h-[600px] pr-0.5"></div>
+        </aside>
+      </section>
+
+      <!-- Trading History Table (Strict Empty State Default) -->
+      <section class="rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-5 shadow-sm dark:border-white/10 dark:bg-[#240859]" aria-label="Trading History">
+        <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 class="font-display text-base font-extrabold text-[#1D0A45] dark:text-white sm:text-lg">Trading History</h2>
+          <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto rounded-xl bg-[#240859]/6 p-1 dark:bg-white/5" role="tablist" aria-label="History filter">
+            <button type="button" data-history-tab="All" role="tab" aria-selected="true" class="history-tab whitespace-nowrap rounded-lg bg-[#240859] px-3.5 py-1.5 text-xs font-bold text-[#F7C927] transition-all dark:bg-[#F7C927] dark:text-[#1D0A45]">All</button>
+            <button type="button" data-history-tab="Win" role="tab" aria-selected="false" class="history-tab whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold text-[#3A2A66] transition-all dark:text-[#EAE4FA]/80">Wins</button>
+            <button type="button" data-history-tab="Loss" role="tab" aria-selected="false" class="history-tab whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold text-[#3A2A66] transition-all dark:text-[#EAE4FA]/80">Losses</button>
+            <button type="button" data-history-tab="Open" role="tab" aria-selected="false" class="history-tab whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs font-semibold text-[#3A2A66] transition-all dark:text-[#EAE4FA]/80">Open</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[760px] text-left text-xs">
+            <thead>
+              <tr class="border-b border-[#240859]/12 text-[10px] font-bold uppercase tracking-wider text-[#3A2A66]/75 dark:border-white/10 dark:text-[#EAE4FA]/65">
+                <th class="py-3 pr-4">Pair</th>
+                <th class="py-3 pr-4">Type</th>
+                <th class="py-3 pr-4">Entry / Exit</th>
+                <th class="py-3 pr-4">Amount</th>
+                <th class="py-3 pr-4">Result</th>
+                <th class="py-3 pr-4">Profit / Loss</th>
+                <th class="py-3 pr-4">Your 50% Share</th>
+                <th class="py-3">Time / Date</th>
+              </tr>
+            </thead>
+            <tbody id="tradeHistoryBody" class="divide-y divide-[#240859]/10 dark:divide-white/10"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===========================
+       4. MOBILE FLOATING BOTTOM PILL NAV (< lg)
+       =========================== -->
+  <nav
+    aria-label="Mobile quick navigation"
+    class="fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[#240859]/12 bg-white/92 p-1.5 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#240859]/94 lg:hidden"
+  >
+    <a href="index.html" aria-label="Home" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </a>
+    <a href="trading.html" aria-current="page" class="flex items-center gap-1.5 rounded-full bg-[#240859] px-4 py-2 text-xs font-bold text-[#F7C927] dark:bg-[#F7C927] dark:text-[#1D0A45]">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span>Trading</span>
+    </a>
+    <a href="/dashboard/payouts.html" aria-label="Payouts" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+    </a>
+    <a href="profile.html" aria-label="Settings" class="flex h-10 w-10 items-center justify-center rounded-full text-[#3A2A66] transition-colors hover:bg-[#240859]/5 dark:text-[#EAE4FA]/80 dark:hover:bg-white/10">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+    </a>
+  </nav>
+
+  <!-- ===========================
+       5. ENTRY POP-UP MODAL (Company-Funded Trading Terms)
+       =========================== -->
+  <div
+    id="tradingIntroModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#150436]/75 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tradingIntroTitle"
+  >
+    <div class="modal-in relative w-full max-w-md rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-7 text-center shadow-2xl dark:border-white/10 dark:bg-[#240859] sm:p-8">
+      <button
+        id="closeIntroModalBtn"
+        type="button"
+        aria-label="Close welcome modal"
+        class="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full border border-[#240859]/15 bg-white text-lg text-[#1D0A45] transition-colors hover:bg-[#240859]/5 dark:border-white/15 dark:bg-[#1B0544] dark:text-white"
+      >
+        &times;
+      </button>
+
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#240859] text-[#F7C927] shadow-lg dark:bg-[#F7C927] dark:text-[#1D0A45]">
+        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      </div>
+      <h2 id="tradingIntroTitle" class="mt-5 font-display text-2xl font-extrabold text-[#1D0A45] dark:text-white">
+        Trade With Company Capital &mdash; Keep 50% of Profits
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-[#3A2A66] dark:text-[#EAE4FA]/85">
+        VexaGigs funds your trading desk with <strong>$100.00</strong> in company capital. Follow verified company signals, execute Buy or Sell orders carefully, and keep <strong>50% of every profit</strong> you generate.
+      </p>
+
+      <label for="dontShowTradingIntro" class="mt-5 inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#3A2A66]/80 dark:text-[#EAE4FA]/70">
+        <input id="dontShowTradingIntro" type="checkbox" class="h-4 w-4 rounded accent-[#240859] dark:accent-[#F7C927]" />
+        Don't show again this session
+      </label>
+
+      <button
+        id="startTradingBtn"
+        type="button"
+        class="mt-5 w-full rounded-full bg-[#240859] py-3.5 text-sm font-bold text-[#F7C927] shadow-lg transition-transform hover:-translate-y-0.5 dark:bg-[#F7C927] dark:text-[#1D0A45]"
+      >
+        Start Trading &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- ===========================
+       6. ORDER EXECUTION MODAL
+       =========================== -->
+  <div
+    id="orderModal"
+    class="fixed inset-0 z-[105] hidden items-center justify-center bg-[#150436]/75 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="orderModalTitle"
+  >
+    <div class="modal-in relative w-full max-w-md rounded-3xl border border-[#240859]/12 bg-[#FFF9DC] p-6 shadow-2xl dark:border-white/10 dark:bg-[#240859] sm:p-7">
+      <button id="closeOrderModalBtn" type="button" aria-label="Close order modal" class="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#240859]/15 bg-white text-lg text-[#1D0A45] dark:border-white/15 dark:bg-[#1B0544] dark:text-white">&times;</button>
+
+      <span id="orderDirectionBadge" class="inline-flex rounded-full bg-[#10B981]/15 px-3 py-1 text-[11px] font-extrabold text-[#10B981]">BUY ORDER</span>
+      <h2 id="orderModalTitle" class="mt-2.5 font-display text-2xl font-extrabold text-[#1D0A45] dark:text-white">EUR/USD</h2>
+      <p id="orderPriceSubtitle" class="text-xs font-medium text-[#3A2A66]/80 dark:text-[#EAE4FA]/70 tabular-nums">Market Price: 1.0842 &bull; Available: $100.00</p>
+
+      <form id="orderForm" class="mt-5 space-y-4">
+        <div>
+          <label for="orderAmount" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Amount ($ from Company Capital)</label>
+          <input
+            id="orderAmount"
+            type="number"
+            min="1"
+            step="0.01"
+            max="100"
+            value="10.00"
+            required
+            class="w-full rounded-xl border border-[#240859]/15 bg-white px-4 py-3 text-sm font-bold tabular-nums text-[#1D0A45] outline-none focus:ring-2 focus:ring-[#F7C927] dark:border-white/10 dark:bg-[#1B0544] dark:text-white"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="orderTP" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Take Profit <span class="font-normal opacity-65">(optional)</span></label>
+            <input
+              id="orderTP"
+              type="text"
+              placeholder="e.g. 1.0920"
+              class="w-full rounded-xl border border-[#240859]/15 bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#1D0A45] outline-none focus:ring-2 focus:ring-[#10B981] dark:border-white/10 dark:bg-[#1B0544] dark:text-white"
+            />
+          </div>
+          <div>
+            <label for="orderSL" class="mb-1.5 block text-xs font-bold text-[#1D0A45] dark:text-white">Stop Loss <span class="font-normal opacity-65">(optional)</span></label>
+            <input
+              id="orderSL"
+              type="text"
+              placeholder="e.g. 1.0790"
+              class="w-full rounded-xl border border-[#240859]/15 bg-white px-3.5 py-2.5 text-sm tabular-nums text-[#1D0A45] outline-none focus:ring-2 focus:ring-[#F43F5E] dark:border-white/10 dark:bg-[#1B0544] dark:text-white"
+            />
+          </div>
+        </div>
+
+        <button
+          id="confirmOrderBtn"
+          type="submit"
+          class="w-full rounded-xl bg-[#240859] py-3.5 text-sm font-bold text-[#F7C927] shadow-lg transition-transform hover:-translate-y-0.5 dark:bg-[#F7C927] dark:text-[#1D0A45]"
+        >
+          Confirm Order &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-20 right-4 z-[120] flex flex-col gap-2 lg:bottom-6 lg:right-6" aria-live="polite"></div>
+
+
+  <!-- js -->
+  <script src="js/trading.js"></script>
+</body>
+</html>
